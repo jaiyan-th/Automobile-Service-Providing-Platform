@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str = "sqlite+aiosqlite:///./roadconnect_dev.db"
-    DATABASE_MIGRATION_URL: str = "sqlite:///./roadconnect_dev.db"
+    DATABASE_MIGRATION_URL: str = ""
 
     JWT_SECRET_KEY: str = DEFAULT_INSECURE_SECRET
     JWT_ALGORITHM: str = "HS256"
