@@ -19,14 +19,19 @@ import java.util.UUID;
 
 @Service
 public class JwtService {
+    private static final String DEFAULT_INSECURE = "change-this-to-a-long-random-secret-key-at-least-32-chars";
     private final SecretKey key;
     private final long accessTokenMinutes;
     private final SecureRandom secureRandom = new SecureRandom();
 
     public JwtService(
             @Value("${roadconnect.jwt-secret}") String secret,
-            @Value("${roadconnect.access-token-minutes}") long accessTokenMinutes
+            @Value("${roadconnect.access-token-minutes}") long accessTokenMinutes,
+            @Value("${roadconnect.production:false}") boolean production
     ) {
+        if (production && (secret == null || secret.isBlank() || DEFAULT_INSECURE.equals(secret) || secret.length() < 32)) {
+            throw new IllegalStateException("Production mode requires a strong JWT_SECRET_KEY (at least 32 characters).");
+        }
         byte[] raw = secret.getBytes(StandardCharsets.UTF_8);
         if (raw.length < 32) {
             raw = (secret + "0".repeat(32 - raw.length)).getBytes(StandardCharsets.UTF_8);

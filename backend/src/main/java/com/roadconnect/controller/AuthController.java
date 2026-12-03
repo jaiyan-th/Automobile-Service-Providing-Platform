@@ -1,11 +1,14 @@
 package com.roadconnect.controller;
 
 import com.roadconnect.exception.ApiException;
+import com.roadconnect.model.AuthActionToken;
 import com.roadconnect.model.RefreshSession;
 import com.roadconnect.model.User;
+import com.roadconnect.repository.AuthActionTokenRepository;
 import com.roadconnect.repository.RefreshSessionRepository;
 import com.roadconnect.repository.UserRepository;
 import com.roadconnect.security.JwtService;
+import com.roadconnect.service.EmailService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -33,8 +36,10 @@ public class AuthController {
     private static final String REFRESH_COOKIE = "rc_refresh_token";
     private final UserRepository userRepo;
     private final RefreshSessionRepository sessionRepo;
+    private final AuthActionTokenRepository actionTokenRepo;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final EmailService emailService;
 
     @Value("${roadconnect.access-token-minutes}")
     private long accessMinutes;
@@ -42,19 +47,26 @@ public class AuthController {
     @Value("${roadconnect.refresh-token-days}")
     private long refreshDays;
 
+    @Value("${roadconnect.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
+
     @Value("${roadconnect.production}")
     private boolean production;
 
     public AuthController(
             UserRepository userRepo,
             RefreshSessionRepository sessionRepo,
+            AuthActionTokenRepository actionTokenRepo,
             PasswordEncoder passwordEncoder,
-            JwtService jwtService
+            JwtService jwtService,
+            EmailService emailService
     ) {
         this.userRepo = userRepo;
         this.sessionRepo = sessionRepo;
+        this.actionTokenRepo = actionTokenRepo;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.emailService = emailService;
     }
 
     public record RegisterReq(
@@ -155,10 +167,72 @@ public class AuthController {
         return Map.of("message", "Logged out successfully");
     }
 
+    @PostMapping("/verify-email")
+    public Map<String, String> verifyEmail(@RequestBody Map<String, String> body) {
+        String raw = body.get("token");
+        if (raw == null || raw.isBlank()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_request", "Verification token is required");
+        }
+        AuthActionToken token = actionTokenRepo.findByTokenHashAndTokenType(jwtService.hashToken(raw), "email_verify")
+                .orElseThrow(() -> new ApiException(HttpStatus.BAD_REQUEST, "invalid_token", "Invalid verification token"));
+        if (token.getUsedAt() != null || token.getExpiresAt().isBefore(Instant.now())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "expired_token", "Verification token has expired");
+        }
+        token.setUsedAt(Instant.now());
+        actionTokenRepo.save(token);
+        userRepo.findById(token.getUserId()).ifPresent(u -> {
+            u.setEmailVerified(true);
+            userRepo.save(u);
+        });
+        return Map.of("message", "Email verified successfully");
+    }
+
     @PostMapping("/forgot-password")
-    public Map<String, String> forgotPassword() {
-        throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "email_service_disabled",
-                "Password reset via email is disabled because no email service is configured.");
+    public Map<String, String> forgotPassword(@RequestBody Map<String, String> body) {
+        if (!emailService.isConfigured()) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "email_service_disabled",
+                    "Password reset via email is disabled because no email service is configured.");
+        }
+        String email = String.valueOf(body.getOrDefault("email", "")).toLowerCase().trim();
+        userRepo.findByEmailIgnoreCase(email).ifPresent(user -> {
+            String raw = jwtService.generateOpaqueToken();
+            AuthActionToken t = new AuthActionToken();
+            t.setUserId(user.getId());
+            t.setTokenType("password_reset");
+            t.setTokenHash(jwtService.hashToken(raw));
+            t.setExpiresAt(Instant.now().plus(1, ChronoUnit.HOURS));
+            actionTokenRepo.save(t);
+            String link = frontendUrl + "/reset-password?token=" + raw;
+            emailService.sendEmail(user.getEmail(), "Reset your RoadConnect password",
+                    "<p>Hello " + user.getFullName() + ",</p><p>Reset your password: <a href='" + link + "'>" + link + "</a></p>");
+        });
+        return Map.of("message", "If an account exists for that email, a password reset link has been sent.");
+    }
+
+    @PostMapping("/reset-password")
+    public Map<String, String> resetPassword(@RequestBody Map<String, String> body) {
+        String raw = body.get("token");
+        String newPass = body.get("new_password");
+        if (raw == null || newPass == null || newPass.length() < 8) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_request", "Valid token and password (min 8 chars) are required");
+        }
+        AuthActionToken token = actionTokenRepo.findByTokenHashAndTokenType(jwtService.hashToken(raw), "password_reset")
+                .orElseThrow(() -> new ApiException(HttpStatus.BAD_REQUEST, "invalid_token", "Invalid reset token"));
+        if (token.getUsedAt() != null || token.getExpiresAt().isBefore(Instant.now())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "expired_token", "Reset token has expired");
+        }
+        token.setUsedAt(Instant.now());
+        actionTokenRepo.save(token);
+
+        userRepo.findById(token.getUserId()).ifPresent(u -> {
+            u.setPasswordHash(passwordEncoder.encode(newPass));
+            userRepo.save(u);
+        });
+        sessionRepo.findByUserId(token.getUserId()).forEach(s -> {
+            s.setRevoked(true);
+            sessionRepo.save(s);
+        });
+        return Map.of("message", "Password has been reset successfully");
     }
 
     private Map<String, Object> issueSession(User user, HttpServletResponse res) {

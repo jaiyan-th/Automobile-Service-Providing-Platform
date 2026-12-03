@@ -2,6 +2,7 @@ package com.roadconnect.service;
 
 import com.roadconnect.model.*;
 import com.roadconnect.repository.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -18,6 +19,15 @@ public class DataSeeder implements CommandLineRunner {
     private final VehicleRepository vehicleRepo;
     private final ReviewRepository reviewRepo;
     private final PasswordEncoder passwordEncoder;
+
+    @Value("${roadconnect.production:false}")
+    private boolean production;
+
+    @Value("${ADMIN_EMAIL:admin@roadconnect.example}")
+    private String adminEmail;
+
+    @Value("${ADMIN_PASSWORD:Admin@RoadConnect1}")
+    private String adminPassword;
 
     public DataSeeder(
             ServiceCategoryRepository categoryRepo,
@@ -44,18 +54,19 @@ public class DataSeeder implements CommandLineRunner {
         seedCategory("Roadside Assistance", "roadside-assistance", "On-site breakdown support, tyre puncture, battery jump-start, and towing.", "wrench");
         seedCategory("Automobile Repair Shops", "repair-shops", "Full-service workshops for engine, electrical, and mechanical repairs.", "settings");
 
-        if (!userRepo.existsByEmailIgnoreCase("admin@roadconnect.example")) {
+        if (!userRepo.existsByEmailIgnoreCase(adminEmail)) {
             User admin = new User();
             admin.setFullName("RoadConnect Administrator");
-            admin.setEmail("admin@roadconnect.example");
+            admin.setEmail(adminEmail.toLowerCase().trim());
             admin.setPhoneNumber("+919876543210");
-            admin.setPasswordHash(passwordEncoder.encode("Admin@RoadConnect1"));
+            admin.setPasswordHash(passwordEncoder.encode(adminPassword));
             admin.setRole("admin");
             admin.setEmailVerified(true);
             userRepo.save(admin);
         }
 
-        if (providerRepo.count() > 0) return;
+        // Never seed fictional demo providers in production
+        if (production || providerRepo.count() > 0) return;
 
         User customer = new User();
         customer.setFullName("Karthik Subramanian");
