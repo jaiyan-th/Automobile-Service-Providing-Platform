@@ -63,8 +63,10 @@ class Settings(BaseSettings):
             url = "postgresql+asyncpg://" + url[len("postgres://") :]
         elif url.startswith("postgresql://"):
             url = "postgresql+asyncpg://" + url[len("postgresql://") :]
-        if "asyncpg" in url and "sslmode=" in url:
-            url = url.replace("sslmode=", "ssl=")
+        if "asyncpg" in url:
+            url = url.replace("sslmode=", "ssl=").replace("&channel_binding=require", "").replace(
+                "channel_binding=require&", ""
+            )
         return url
 
     @property
