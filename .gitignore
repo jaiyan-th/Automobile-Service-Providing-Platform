@@ -1,0 +1,33 @@
+# Java / Maven
+backend/target/
+*.jar
+*.war
+*.class
+*.log
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/playwright-report/
+frontend/test-results/
+
+# Environment
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Storage / Uploads
+backend/local_storage/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

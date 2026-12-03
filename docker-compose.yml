@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: roadconnect
+      POSTGRES_PASSWORD: roadconnect_dev_password
+      POSTGRES_DB: roadconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roadconnect -d roadconnect"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/roadconnect
+      SPRING_DATASOURCE_USERNAME: roadconnect
+      SPRING_DATASOURCE_PASSWORD: roadconnect_dev_password
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

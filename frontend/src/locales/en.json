@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "Home",
+    "explore": "Explore Services",
+    "roadside": "Roadside Assistance",
+    "rentals": "Car Rentals",
+    "cabs": "Cab Services",
+    "ai": "RoadConnect AI",
+    "about": "About Us",
+    "partner": "Become a Partner",
+    "signin": "Sign In",
+    "signup": "Get Started",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "signout": "Sign Out"
+  },
+  "hero": {
+    "badge": "Your Smart Travel & Roadside Companion",
+    "headline": "Wherever You Go, We've Got Your Journey Covered.",
+    "subheadline": "Discover trusted local car rentals, cab services, and on-site roadside assistance near you — all in one place.",
+    "ctaPrimary": "Find Nearby Services",
+    "ctaSecondary": "Get Roadside Assistance"
+  },
+  "roadside": {
+    "title": "What problem are you facing?",
+    "subtitle": "Select your vehicle issue to find available on-site mechanics nearby.",
+    "safetyBanner": "Safety First: If there is an accident, fire, injury, or immediate road danger, call official emergency services (112 / 108) immediately.",
+    "continueJourneyTitle": "Unable to repair immediately?",
+    "continueJourneyDesc": "Discover nearby rental cars and cab services to continue your trip.",
+    "continueJourneyCta": "Continue Your Journey"
+  },
+  "common": {
+    "useCurrentLocation": "Use Current Location",
+    "search": "Search",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "verified": "Verified Provider",
+    "onSite": "On-site repair supported",
+    "viewDetails": "View Details",
+    "loading": "Loading...",
+    "noResults": "No matching providers found nearby."
+  }
+}

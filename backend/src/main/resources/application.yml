@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8000}
+
+spring:
+  application:
+    name: RoadConnect
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./roadconnect_java_db;MODE=PostgreSQL;AUTO_SERVER=TRUE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+roadconnect:
+  jwt-secret: ${JWT_SECRET_KEY:change-this-to-a-long-random-secret-key-at-least-32-chars}
+  access-token-minutes: ${ACCESS_TOKEN_EXPIRE_MINUTES:15}
+  refresh-token-days: ${REFRESH_TOKEN_EXPIRE_DAYS:7}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  ai-enabled: ${AI_ENABLED:false}
+  openai-api-key: ${OPENAI_API_KEY:}
+  openai-model: ${OPENAI_MODEL:gpt-4o-mini}
+  production: ${APP_PRODUCTION:false}

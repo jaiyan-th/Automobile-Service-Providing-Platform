@@ -1,0 +1,19 @@
+# RoadConnect Database ER Diagram
+
+```mermaid
+erDiagram
+  USERS ||--o| PROVIDER_PROFILES : owns
+  USERS ||--o{ REFRESH_SESSIONS : has
+  USERS ||--o{ REVIEWS : writes
+  USERS ||--o{ SAVED_PROVIDERS : bookmarks
+  USERS ||--o{ AI_CONVERSATIONS : starts
+  PROVIDER_PROFILES ||--o{ PROVIDER_SERVICES : offers
+  SERVICE_CATEGORIES ||--o{ PROVIDER_SERVICES : categorizes
+  PROVIDER_PROFILES ||--o{ VEHICLES : lists
+  PROVIDER_PROFILES ||--o{ OPERATING_HOURS : defines
+  PROVIDER_PROFILES ||--o{ REVIEWS : receives
+  PROVIDER_PROFILES ||--o{ VERIFICATION_DOCUMENTS : submits
+  PROVIDER_PROFILES ||--o{ CONTACT_INTERACTIONS : tracks
+  PROVIDER_PROFILES ||--o{ PROVIDER_REPORTS : receives
+  AI_CONVERSATIONS ||--o{ AI_MESSAGES : contains
+```
