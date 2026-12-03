@@ -57,8 +57,30 @@ class Settings(BaseSettings):
         return v
 
     @property
+    def async_database_url(self) -> str:
+        url = self.DATABASE_URL
+        if url.startswith("postgres://"):
+            url = "postgresql+asyncpg://" + url[len("postgres://") :]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+asyncpg://" + url[len("postgresql://") :]
+        if "asyncpg" in url and "sslmode=" in url:
+            url = url.replace("sslmode=", "ssl=")
+        return url
+
+    @property
+    def sync_migration_url(self) -> str:
+        url = self.DATABASE_MIGRATION_URL or self.DATABASE_URL
+        if url.startswith("postgres://"):
+            url = "postgresql+psycopg://" + url[len("postgres://") :]
+        elif url.startswith("postgresql+asyncpg://"):
+            url = "postgresql+psycopg://" + url[len("postgresql+asyncpg://") :]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+psycopg://" + url[len("postgresql://") :]
+        return url
+
+    @property
     def is_postgres(self) -> bool:
-        return self.DATABASE_URL.startswith("postgresql")
+        return self.DATABASE_URL.startswith("postgresql") or self.DATABASE_URL.startswith("postgres://")
 
     @property
     def is_production(self) -> bool:
