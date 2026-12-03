@@ -9,9 +9,7 @@ from app.db.base import Base, UUIDPrimaryKeyMixin
 class SavedProvider(Base, UUIDPrimaryKeyMixin):
     __tablename__ = "saved_providers"
 
-    customer_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    customer_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     provider_id: Mapped[str] = mapped_column(
         ForeignKey("provider_profiles.id", ondelete="CASCADE"), nullable=False, index=True
     )
@@ -21,6 +19,4 @@ class SavedProvider(Base, UUIDPrimaryKeyMixin):
 
     provider = relationship("ProviderProfile")
 
-    __table_args__ = (
-        UniqueConstraint("customer_id", "provider_id", name="uq_customer_saved_provider"),
-    )
+    __table_args__ = (UniqueConstraint("customer_id", "provider_id", name="uq_customer_saved_provider"),)

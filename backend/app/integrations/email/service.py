@@ -12,9 +12,7 @@ class EmailDeliveryDisabledError(Exception):
 
 async def send_email(to_email: str, subject: str, html_body: str) -> bool:
     if not settings.EMAIL_ENABLED or not settings.EMAIL_API_KEY:
-        raise EmailDeliveryDisabledError(
-            "Email delivery service is not configured on this server."
-        )
+        raise EmailDeliveryDisabledError("Email delivery service is not configured on this server.")
 
     async with httpx.AsyncClient(timeout=10.0) as client:
         response = await client.post(

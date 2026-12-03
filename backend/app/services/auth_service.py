@@ -63,8 +63,7 @@ async def register_user(db: AsyncSession, payload: RegisterRequest) -> tuple[Use
             email_sent = await send_email(
                 user.email,
                 "Verify your RoadConnect email",
-                f"<p>Hello {user.full_name},</p>"
-                f"<p>Verify your email: <a href='{verify_url}'>{verify_url}</a></p>",
+                f"<p>Hello {user.full_name},</p><p>Verify your email: <a href='{verify_url}'>{verify_url}</a></p>",
             )
         except EmailDeliveryDisabledError:
             email_sent = False
@@ -100,18 +99,14 @@ async def issue_tokens(db: AsyncSession, user: User) -> tuple[str, str]:
 
 async def rotate_refresh_token(db: AsyncSession, raw_refresh: str) -> tuple[User, str, str]:
     token_hash_val = hash_token(raw_refresh)
-    result = await db.execute(
-        select(RefreshSession).where(RefreshSession.token_hash == token_hash_val)
-    )
+    result = await db.execute(select(RefreshSession).where(RefreshSession.token_hash == token_hash_val))
     session = result.scalar_one_or_none()
     if session is None:
         raise UnauthorizedException("Invalid refresh session")
 
     if session.revoked:
         await db.execute(
-            update(RefreshSession)
-            .where(RefreshSession.family_id == session.family_id)
-            .values(revoked=True)
+            update(RefreshSession).where(RefreshSession.family_id == session.family_id).values(revoked=True)
         )
         await db.commit()
         raise UnauthorizedException("Refresh token reuse detected. Please sign in again.")
@@ -149,25 +144,15 @@ async def revoke_refresh_token(db: AsyncSession, raw_refresh: str | None) -> Non
     if not raw_refresh:
         return
     token_hash_val = hash_token(raw_refresh)
-    await db.execute(
-        update(RefreshSession)
-        .where(RefreshSession.token_hash == token_hash_val)
-        .values(revoked=True)
-    )
+    await db.execute(update(RefreshSession).where(RefreshSession.token_hash == token_hash_val).values(revoked=True))
     await db.commit()
 
 
 async def verify_email_token(db: AsyncSession, raw_token: str) -> None:
     token_hash_val = hash_token(raw_token)
-    res = await db.execute(
-        select(EmailVerificationToken).where(EmailVerificationToken.token_hash == token_hash_val)
-    )
+    res = await db.execute(select(EmailVerificationToken).where(EmailVerificationToken.token_hash == token_hash_val))
     record = res.scalar_one_or_none()
-    if (
-        record is None
-        or record.used_at is not None
-        or _ensure_utc(record.expires_at) < datetime.now(UTC)
-    ):
+    if record is None or record.used_at is not None or _ensure_utc(record.expires_at) < datetime.now(UTC):
         raise AppException("Invalid or expired email verification token", status_code=400)
 
     record.used_at = datetime.now(UTC)
@@ -203,31 +188,18 @@ async def request_password_reset(db: AsyncSession, email: str) -> None:
     await send_email(
         user.email,
         "Reset your RoadConnect password",
-        f"<p>Hello {user.full_name},</p>"
-        f"<p>Reset your password: <a href='{reset_url}'>{reset_url}</a></p>",
+        f"<p>Hello {user.full_name},</p><p>Reset your password: <a href='{reset_url}'>{reset_url}</a></p>",
     )
 
 
 async def reset_password_with_token(db: AsyncSession, raw_token: str, new_password: str) -> None:
     token_hash_val = hash_token(raw_token)
-    res = await db.execute(
-        select(PasswordResetToken).where(PasswordResetToken.token_hash == token_hash_val)
-    )
+    res = await db.execute(select(PasswordResetToken).where(PasswordResetToken.token_hash == token_hash_val))
     record = res.scalar_one_or_none()
-    if (
-        record is None
-        or record.used_at is not None
-        or _ensure_utc(record.expires_at) < datetime.now(UTC)
-    ):
+    if record is None or record.used_at is not None or _ensure_utc(record.expires_at) < datetime.now(UTC):
         raise AppException("Invalid or expired password reset token", status_code=400)
 
     record.used_at = datetime.now(UTC)
-    await db.execute(
-        update(User)
-        .where(User.id == record.user_id)
-        .values(password_hash=hash_password(new_password))
-    )
-    await db.execute(
-        update(RefreshSession).where(RefreshSession.user_id == record.user_id).values(revoked=True)
-    )
+    await db.execute(update(User).where(User.id == record.user_id).values(password_hash=hash_password(new_password)))
+    await db.execute(update(RefreshSession).where(RefreshSession.user_id == record.user_id).values(revoked=True))
     await db.commit()

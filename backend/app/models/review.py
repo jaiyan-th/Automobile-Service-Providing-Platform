@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
 
-class ModerationStatus(str, enum.Enum):
+class ModerationStatus(enum.StrEnum):
     PUBLISHED = "published"
     HIDDEN = "hidden"
     FLAGGED = "flagged"
@@ -15,9 +15,7 @@ class ModerationStatus(str, enum.Enum):
 class Review(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     __tablename__ = "reviews"
 
-    customer_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    customer_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     provider_id: Mapped[str] = mapped_column(
         ForeignKey("provider_profiles.id", ondelete="CASCADE"), nullable=False, index=True
     )

@@ -16,9 +16,7 @@ async def test_health_and_readiness(client: AsyncClient) -> None:
 
 
 @pytest.mark.asyncio
-async def test_auth_registration_login_refresh_and_rbac(
-    client: AsyncClient, db_session: AsyncSession
-) -> None:
+async def test_auth_registration_login_refresh_and_rbac(client: AsyncClient, db_session: AsyncSession) -> None:
     reg = await client.post(
         "/api/v1/auth/register",
         json={
@@ -33,14 +31,10 @@ async def test_auth_registration_login_refresh_and_rbac(
     token = reg.json()["access_token"]
     assert reg.json()["user"]["role"] == "customer"
 
-    admin_res = await client.get(
-        "/api/v1/admin/dashboard", headers={"Authorization": f"Bearer {token}"}
-    )
+    admin_res = await client.get("/api/v1/admin/dashboard", headers={"Authorization": f"Bearer {token}"})
     assert admin_res.status_code == 403
 
-    partner_res = await client.get(
-        "/api/v1/partner/profile", headers={"Authorization": f"Bearer {token}"}
-    )
+    partner_res = await client.get("/api/v1/partner/profile", headers={"Authorization": f"Bearer {token}"})
     assert partner_res.status_code == 403
 
     bad_admin = await client.post(

@@ -42,9 +42,9 @@ async def find_providers_with_distance(
 ) -> list[tuple[ProviderProfile, float | None]]:
     if latitude is not None and longitude is not None and settings.is_postgres:
         user_point = func.ST_SetSRID(func.ST_MakePoint(longitude, latitude), 4326)
-        distance_expr = (
-            func.ST_Distance(ProviderProfile.geographic_location, user_point) / 1000.0
-        ).label("distance_km")
+        distance_expr = (func.ST_Distance(ProviderProfile.geographic_location, user_point) / 1000.0).label(
+            "distance_km"
+        )
         stmt = (
             select(ProviderProfile, distance_expr)
             .where(

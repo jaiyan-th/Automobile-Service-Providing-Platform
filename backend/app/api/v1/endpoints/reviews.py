@@ -31,25 +31,17 @@ async def create_review(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict:
-    provider = (
-        await db.execute(select(ProviderProfile).where(ProviderProfile.id == provider_id))
-    ).scalar_one_or_none()
+    provider = (await db.execute(select(ProviderProfile).where(ProviderProfile.id == provider_id))).scalar_one_or_none()
     if provider is None:
         raise NotFoundException("Service provider not found")
     if provider.user_id == current_user.id:
         raise ForbiddenException("You cannot review your own business")
 
     existing = (
-        await db.execute(
-            select(Review).where(
-                Review.customer_id == current_user.id, Review.provider_id == provider_id
-            )
-        )
+        await db.execute(select(Review).where(Review.customer_id == current_user.id, Review.provider_id == provider_id))
     ).scalar_one_or_none()
     if existing is not None:
-        raise ConflictException(
-            "You have already reviewed this provider. You can edit your existing review."
-        )
+        raise ConflictException("You have already reviewed this provider. You can edit your existing review.")
 
     review = Review(
         customer_id=current_user.id,

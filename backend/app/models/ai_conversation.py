@@ -9,9 +9,7 @@ from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 class AIConversation(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     __tablename__ = "ai_conversations"
 
-    user_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     title: Mapped[str] = mapped_column(String(200), default="New Conversation", nullable=False)
 
     messages = relationship(

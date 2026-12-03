@@ -17,17 +17,17 @@ class SecurityAndRateLimitMiddleware(BaseHTTPMiddleware):
         if settings.RATE_LIMIT_ENABLED:
             path = request.url.path
             limit = 0
-            if path.startswith(f"{settings.API_V1_PREFIX}/auth/login") or path.startswith(
-                f"{settings.API_V1_PREFIX}/auth/register"
-            ) or path.startswith(f"{settings.API_V1_PREFIX}/auth/forgot-password"):
+            if (
+                path.startswith(f"{settings.API_V1_PREFIX}/auth/login")
+                or path.startswith(f"{settings.API_V1_PREFIX}/auth/register")
+                or path.startswith(f"{settings.API_V1_PREFIX}/auth/forgot-password")
+            ):
                 limit = 20
             elif path.startswith(f"{settings.API_V1_PREFIX}/ai/chat"):
                 limit = 30
 
             if limit > 0:
-                ip = request.headers.get("x-forwarded-for") or (
-                    request.client.host if request.client else "unknown"
-                )
+                ip = request.headers.get("x-forwarded-for") or (request.client.host if request.client else "unknown")
                 key = f"{ip}:{path}"
                 minute = int(time.time() // 60)
                 win, count = _RATE_WINDOWS[key]

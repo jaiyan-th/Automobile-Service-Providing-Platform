@@ -8,14 +8,14 @@ from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 from app.db.types import GeographyPoint
 
 
-class AvailabilityStatus(str, enum.Enum):
+class AvailabilityStatus(enum.StrEnum):
     AVAILABLE = "available"
     BUSY = "busy"
     UNAVAILABLE = "unavailable"
     UNKNOWN = "unknown"
 
 
-class VerificationStatus(str, enum.Enum):
+class VerificationStatus(enum.StrEnum):
     PENDING = "pending"
     APPROVED = "approved"
     REJECTED = "rejected"
@@ -49,9 +49,7 @@ class ProviderProfile(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         default=AvailabilityStatus.UNKNOWN,
         nullable=False,
     )
-    availability_updated_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    availability_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     verification_status: Mapped[VerificationStatus] = mapped_column(
         Enum(
             VerificationStatus,
@@ -66,13 +64,9 @@ class ProviderProfile(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     user = relationship("User", back_populates="provider_profile")
-    services = relationship(
-        "ProviderService", back_populates="provider", cascade="all, delete-orphan"
-    )
+    services = relationship("ProviderService", back_populates="provider", cascade="all, delete-orphan")
     vehicles = relationship("Vehicle", back_populates="provider", cascade="all, delete-orphan")
-    operating_hours = relationship(
-        "OperatingHours", back_populates="provider", cascade="all, delete-orphan"
-    )
+    operating_hours = relationship("OperatingHours", back_populates="provider", cascade="all, delete-orphan")
     reviews = relationship("Review", back_populates="provider", cascade="all, delete-orphan")
     verification_documents = relationship(
         "VerificationDocument", back_populates="provider", cascade="all, delete-orphan"

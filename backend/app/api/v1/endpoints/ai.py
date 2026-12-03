@@ -84,12 +84,16 @@ async def list_conversations(
     db: AsyncSession = Depends(get_db),
 ) -> list[dict]:
     convs = (
-        await db.execute(
-            select(AIConversation)
-            .where(AIConversation.user_id == current_user.id)
-            .order_by(AIConversation.updated_at.desc())
+        (
+            await db.execute(
+                select(AIConversation)
+                .where(AIConversation.user_id == current_user.id)
+                .order_by(AIConversation.updated_at.desc())
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     return [
         {
             "id": c.id,
@@ -118,12 +122,14 @@ async def get_conversation(
     if conv is None:
         raise NotFoundException("Conversation not found")
     msgs = (
-        await db.execute(
-            select(AIMessage)
-            .where(AIMessage.conversation_id == conv.id)
-            .order_by(AIMessage.created_at.asc())
+        (
+            await db.execute(
+                select(AIMessage).where(AIMessage.conversation_id == conv.id).order_by(AIMessage.created_at.asc())
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     return {
         "id": conv.id,
         "title": conv.title,
@@ -139,9 +145,7 @@ async def get_conversation(
     }
 
 
-@router.delete(
-    "/conversations/{conversation_id}", response_model=MessageResponse, status_code=status.HTTP_200_OK
-)
+@router.delete("/conversations/{conversation_id}", response_model=MessageResponse, status_code=status.HTTP_200_OK)
 async def delete_conversation(
     conversation_id: str,
     current_user: User = Depends(get_current_user),

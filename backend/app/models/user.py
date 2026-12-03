@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
 
-class UserRole(str, enum.Enum):
+class UserRole(enum.StrEnum):
     CUSTOMER = "customer"
     PROVIDER = "provider"
     ADMIN = "admin"
@@ -32,17 +32,13 @@ class User(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     provider_profile = relationship(
         "ProviderProfile", back_populates="user", uselist=False, cascade="all, delete-orphan"
     )
-    refresh_sessions = relationship(
-        "RefreshSession", back_populates="user", cascade="all, delete-orphan"
-    )
+    refresh_sessions = relationship("RefreshSession", back_populates="user", cascade="all, delete-orphan")
 
 
 class EmailVerificationToken(Base, UUIDPrimaryKeyMixin):
     __tablename__ = "email_verification_tokens"
 
-    user_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     token_hash: Mapped[str] = mapped_column(String(128), unique=True, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -52,9 +48,7 @@ class EmailVerificationToken(Base, UUIDPrimaryKeyMixin):
 class PasswordResetToken(Base, UUIDPrimaryKeyMixin):
     __tablename__ = "password_reset_tokens"
 
-    user_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     token_hash: Mapped[str] = mapped_column(String(128), unique=True, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

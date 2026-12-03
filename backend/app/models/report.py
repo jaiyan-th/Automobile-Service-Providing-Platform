@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
 
-class ReportStatus(str, enum.Enum):
+class ReportStatus(enum.StrEnum):
     OPEN = "open"
     UNDER_REVIEW = "under_review"
     RESOLVED = "resolved"
@@ -16,9 +16,7 @@ class ReportStatus(str, enum.Enum):
 class ProviderReport(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     __tablename__ = "provider_reports"
 
-    reported_by: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
-    )
+    reported_by: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     provider_id: Mapped[str] = mapped_column(
         ForeignKey("provider_profiles.id", ondelete="CASCADE"), nullable=False, index=True
     )
@@ -29,6 +27,4 @@ class ProviderReport(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         default=ReportStatus.OPEN,
         nullable=False,
     )
-    reviewed_by: Mapped[str | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
-    )
+    reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)

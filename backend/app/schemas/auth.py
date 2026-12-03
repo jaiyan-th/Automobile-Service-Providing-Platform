@@ -1,10 +1,10 @@
 import re
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
-class PublicRegisterRole(str, Enum):
+class PublicRegisterRole(StrEnum):
     CUSTOMER = "customer"
     PROVIDER = "provider"
 
@@ -32,12 +32,8 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def check_password_strength(cls, v: str) -> str:
-        if not any(c.isupper() for c in v) or not any(c.islower() for c in v) or not any(
-            c.isdigit() for c in v
-        ):
-            raise ValueError(
-                "Password must include uppercase, lowercase, and a digit"
-            )
+        if not any(c.isupper() for c in v) or not any(c.islower() for c in v) or not any(c.isdigit() for c in v):
+            raise ValueError("Password must include uppercase, lowercase, and a digit")
         return v
 
 
@@ -81,8 +77,6 @@ class ResetPasswordRequest(BaseModel):
     @field_validator("new_password")
     @classmethod
     def check_password_strength(cls, v: str) -> str:
-        if not any(c.isupper() for c in v) or not any(c.islower() for c in v) or not any(
-            c.isdigit() for c in v
-        ):
+        if not any(c.isupper() for c in v) or not any(c.islower() for c in v) or not any(c.isdigit() for c in v):
             raise ValueError("Password must include uppercase, lowercase, and a digit")
         return v

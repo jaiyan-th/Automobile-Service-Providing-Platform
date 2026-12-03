@@ -23,9 +23,7 @@ from app.services.geospatial_service import (
 )
 
 
-async def _get_review_stats_map(
-    db: AsyncSession, provider_ids: list[str]
-) -> dict[str, tuple[float, int]]:
+async def _get_review_stats_map(db: AsyncSession, provider_ids: list[str]) -> dict[str, tuple[float, int]]:
     if not provider_ids:
         return {}
     stmt = (
@@ -44,9 +42,7 @@ async def _get_review_stats_map(
     return {pid: (round(float(avg or 0), 2), int(cnt or 0)) for pid, avg, cnt in rows}
 
 
-async def _get_services_map(
-    db: AsyncSession, provider_ids: list[str]
-) -> dict[str, list[ProviderServiceResponse]]:
+async def _get_services_map(db: AsyncSession, provider_ids: list[str]) -> dict[str, list[ProviderServiceResponse]]:
     if not provider_ids:
         return {}
     stmt = (
@@ -71,9 +67,7 @@ async def _get_services_map(
                 description=svc.description,
                 problem_type=svc.problem_type,
                 supports_on_site_service=svc.supports_on_site_service,
-                indicative_price=float(svc.indicative_price)
-                if svc.indicative_price is not None
-                else None,
+                indicative_price=float(svc.indicative_price) if svc.indicative_price is not None else None,
                 is_active=svc.is_active,
             )
         )
@@ -97,9 +91,7 @@ async def search_providers(
     page: int = 1,
     page_size: int = 12,
 ) -> dict:
-    geo_results = await find_providers_with_distance(
-        db, latitude=latitude, longitude=longitude, radius_km=radius_km
-    )
+    geo_results = await find_providers_with_distance(db, latitude=latitude, longitude=longitude, radius_km=radius_km)
     provider_ids = [p.id for p, _ in geo_results]
     review_stats = await _get_review_stats_map(db, provider_ids)
     services_map = await _get_services_map(db, provider_ids)
@@ -110,9 +102,7 @@ async def search_providers(
     for provider, distance_km in geo_results:
         svcs = services_map.get(provider.id, [])
         avg_rating, review_count = review_stats.get(provider.id, (0.0, 0))
-        eff_avail = effective_availability(
-            provider.availability_status, provider.availability_updated_at
-        )
+        eff_avail = effective_availability(provider.availability_status, provider.availability_updated_at)
         stale = is_availability_stale(provider.availability_updated_at)
         supports_on_site = any(s.supports_on_site_service for s in svcs)
         cat_slugs = list(dict.fromkeys([s.category_slug for s in svcs if s.category_slug]))
@@ -136,8 +126,7 @@ async def search_providers(
 
         if problem_type:
             if not any(
-                (s.problem_type or "").lower() == problem_type.lower()
-                or problem_type.lower() in s.service_name.lower()
+                (s.problem_type or "").lower() == problem_type.lower() or problem_type.lower() in s.service_name.lower()
                 for s in svcs
             ):
                 continue
@@ -246,12 +235,16 @@ async def get_provider_detail(
         rating_dist[int(r_val)] = int(cnt)
 
     hours_rows = (
-        await db.execute(
-            select(OperatingHours)
-            .where(OperatingHours.provider_id == provider.id)
-            .order_by(OperatingHours.day_of_week)
+        (
+            await db.execute(
+                select(OperatingHours)
+                .where(OperatingHours.provider_id == provider.id)
+                .order_by(OperatingHours.day_of_week)
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     hours = [
         OperatingHoursItem(
             day_of_week=h.day_of_week,
@@ -272,9 +265,7 @@ async def get_provider_detail(
         )
         is_saved = saved_res.scalar_one_or_none() is not None
 
-    eff_avail = effective_availability(
-        provider.availability_status, provider.availability_updated_at
-    )
+    eff_avail = effective_availability(provider.availability_status, provider.availability_updated_at)
     stale = is_availability_stale(provider.availability_updated_at)
 
     return ProviderDetailResponse(

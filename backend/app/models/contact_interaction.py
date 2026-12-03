@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db.base import Base, UUIDPrimaryKeyMixin
 
 
-class InteractionType(str, enum.Enum):
+class InteractionType(enum.StrEnum):
     CALL = "call"
     WHATSAPP = "whatsapp"
     PROFILE_VIEW = "profile_view"

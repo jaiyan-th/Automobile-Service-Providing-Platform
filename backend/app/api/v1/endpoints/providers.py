@@ -91,30 +91,22 @@ async def get_provider(
     current_user: User | None = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db),
 ) -> ProviderDetailResponse:
-    return await provider_service.get_provider_detail(
-        db, provider_id, current_user.id if current_user else None
-    )
+    return await provider_service.get_provider_detail(db, provider_id, current_user.id if current_user else None)
 
 
 @router.get("/{provider_id}/services", response_model=list[ProviderServiceResponse])
-async def get_provider_services(
-    provider_id: str, db: AsyncSession = Depends(get_db)
-) -> list[ProviderServiceResponse]:
+async def get_provider_services(provider_id: str, db: AsyncSession = Depends(get_db)) -> list[ProviderServiceResponse]:
     detail = await provider_service.get_provider_detail(db, provider_id)
     return detail.services
 
 
 @router.get("/{provider_id}/vehicles", response_model=list[VehicleResponse])
-async def get_provider_vehicles(
-    provider_id: str, db: AsyncSession = Depends(get_db)
-) -> list[VehicleResponse]:
+async def get_provider_vehicles(provider_id: str, db: AsyncSession = Depends(get_db)) -> list[VehicleResponse]:
     res = await db.execute(select(ProviderProfile).where(ProviderProfile.id == provider_id))
     provider = res.scalar_one_or_none()
     if provider is None:
         raise NotFoundException("Provider not found")
-    vehicles = (
-        await db.execute(select(Vehicle).where(Vehicle.provider_id == provider_id))
-    ).scalars().all()
+    vehicles = (await db.execute(select(Vehicle).where(Vehicle.provider_id == provider_id))).scalars().all()
     return [
         VehicleResponse(
             id=v.id,
@@ -129,12 +121,8 @@ async def get_provider_vehicles(
             seating_capacity=v.seating_capacity,
             transmission_type=v.transmission_type.value,
             rental_type=v.rental_type.value,
-            indicative_hourly_price=float(v.indicative_hourly_price)
-            if v.indicative_hourly_price is not None
-            else None,
-            indicative_daily_price=float(v.indicative_daily_price)
-            if v.indicative_daily_price is not None
-            else None,
+            indicative_hourly_price=float(v.indicative_hourly_price) if v.indicative_hourly_price is not None else None,
+            indicative_daily_price=float(v.indicative_daily_price) if v.indicative_daily_price is not None else None,
             image_url=v.image_url,
             availability_status=v.availability_status,
         )

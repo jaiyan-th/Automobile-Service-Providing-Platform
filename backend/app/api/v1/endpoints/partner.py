@@ -50,9 +50,7 @@ async def create_partner_profile(
     current_user: User = Depends(require_roles(UserRole.PROVIDER)),
     db: AsyncSession = Depends(get_db),
 ) -> ProviderDetailResponse:
-    existing = await db.execute(
-        select(ProviderProfile).where(ProviderProfile.user_id == current_user.id)
-    )
+    existing = await db.execute(select(ProviderProfile).where(ProviderProfile.user_id == current_user.id))
     if existing.scalar_one_or_none() is not None:
         raise ConflictException("Provider profile already exists")
 
@@ -263,9 +261,7 @@ async def update_partner_vehicle(
 ) -> VehicleResponse:
     profile = await _get_partner_profile(db, current_user.id)
     vehicle = (
-        await db.execute(
-            select(Vehicle).where(Vehicle.id == vehicle_id, Vehicle.provider_id == profile.id)
-        )
+        await db.execute(select(Vehicle).where(Vehicle.id == vehicle_id, Vehicle.provider_id == profile.id))
     ).scalar_one_or_none()
     if vehicle is None:
         raise NotFoundException("Vehicle not found")
@@ -308,9 +304,7 @@ async def delete_partner_vehicle(
     db: AsyncSession = Depends(get_db),
 ) -> MessageResponse:
     profile = await _get_partner_profile(db, current_user.id)
-    res = await db.execute(
-        delete(Vehicle).where(Vehicle.id == vehicle_id, Vehicle.provider_id == profile.id)
-    )
+    res = await db.execute(delete(Vehicle).where(Vehicle.id == vehicle_id, Vehicle.provider_id == profile.id))
     if res.rowcount == 0:
         raise NotFoundException("Vehicle not found")
     await db.commit()

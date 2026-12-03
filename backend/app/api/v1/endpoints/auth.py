@@ -77,9 +77,7 @@ async def refresh(
 ) -> AuthTokenResponse:
     if not rc_refresh_token:
         raise UnauthorizedException("Refresh token cookie is missing")
-    user, access_token, new_refresh_token = await auth_service.rotate_refresh_token(
-        db, rc_refresh_token
-    )
+    user, access_token, new_refresh_token = await auth_service.rotate_refresh_token(db, rc_refresh_token)
     _set_refresh_cookie(response, new_refresh_token)
     return AuthTokenResponse(
         access_token=access_token,
@@ -114,9 +112,7 @@ async def forgot_password(
     db: AsyncSession = Depends(get_db),
 ) -> MessageResponse:
     await auth_service.request_password_reset(db, payload.email)
-    return MessageResponse(
-        message="If an account exists for that email, a password reset link has been sent."
-    )
+    return MessageResponse(message="If an account exists for that email, a password reset link has been sent.")
 
 
 @router.post("/reset-password", response_model=MessageResponse)

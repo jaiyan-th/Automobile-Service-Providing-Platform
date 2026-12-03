@@ -66,13 +66,9 @@ class Settings(BaseSettings):
 
     def validate_production_security(self) -> None:
         if self.is_production and (
-            not self.JWT_SECRET_KEY
-            or self.JWT_SECRET_KEY == DEFAULT_INSECURE_SECRET
-            or len(self.JWT_SECRET_KEY) < 32
+            not self.JWT_SECRET_KEY or self.JWT_SECRET_KEY == DEFAULT_INSECURE_SECRET or len(self.JWT_SECRET_KEY) < 32
         ):
-            raise RuntimeError(
-                "Production mode requires a strong JWT_SECRET_KEY (at least 32 characters)."
-            )
+            raise RuntimeError("Production mode requires a strong JWT_SECRET_KEY (at least 32 characters).")
 
 
 @lru_cache

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
 
-class VehicleType(str, enum.Enum):
+class VehicleType(enum.StrEnum):
     HATCHBACK = "hatchback"
     SEDAN = "sedan"
     SUV = "suv"
@@ -15,12 +15,12 @@ class VehicleType(str, enum.Enum):
     CAB = "cab"
 
 
-class TransmissionType(str, enum.Enum):
+class TransmissionType(enum.StrEnum):
     MANUAL = "manual"
     AUTOMATIC = "automatic"
 
 
-class RentalType(str, enum.Enum):
+class RentalType(enum.StrEnum):
     SELF_DRIVE = "self_drive"
     CHAUFFEUR_DRIVEN = "chauffeur_driven"
     BOTH = "both"

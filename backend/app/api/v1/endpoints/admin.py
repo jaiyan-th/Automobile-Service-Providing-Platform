@@ -149,9 +149,7 @@ async def update_user_status(
     if user is None:
         raise NotFoundException("User not found")
     user.is_active = payload.is_active
-    await _log_audit(
-        db, admin.id, "user.status_updated", "user", user.id, {"is_active": payload.is_active}
-    )
+    await _log_audit(db, admin.id, "user.status_updated", "user", user.id, {"is_active": payload.is_active})
     await db.commit()
     return MessageResponse(message="User status updated")
 
@@ -197,10 +195,10 @@ async def list_pending_verifications(
     out = []
     for p in providers:
         docs = (
-            await db.execute(
-                select(VerificationDocument).where(VerificationDocument.provider_id == p.id)
-            )
-        ).scalars().all()
+            (await db.execute(select(VerificationDocument).where(VerificationDocument.provider_id == p.id)))
+            .scalars()
+            .all()
+        )
         out.append(
             {
                 "id": p.id,
@@ -231,9 +229,7 @@ async def _set_provider_verification(
     action: str,
     reason: str | None = None,
 ) -> MessageResponse:
-    provider = (
-        await db.execute(select(ProviderProfile).where(ProviderProfile.id == provider_id))
-    ).scalar_one_or_none()
+    provider = (await db.execute(select(ProviderProfile).where(ProviderProfile.id == provider_id))).scalar_one_or_none()
     if provider is None:
         raise NotFoundException("Provider not found")
 
@@ -244,10 +240,10 @@ async def _set_provider_verification(
         provider.is_active = True
 
     docs = (
-        await db.execute(
-            select(VerificationDocument).where(VerificationDocument.provider_id == provider.id)
-        )
-    ).scalars().all()
+        (await db.execute(select(VerificationDocument).where(VerificationDocument.provider_id == provider.id)))
+        .scalars()
+        .all()
+    )
     for doc in docs:
         doc.verification_status = new_status
         doc.rejection_reason = reason
@@ -265,9 +261,7 @@ async def approve_provider(
     admin: User = Depends(require_roles(UserRole.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> MessageResponse:
-    return await _set_provider_verification(
-        db, admin, provider_id, VerificationStatus.APPROVED, "provider.approved"
-    )
+    return await _set_provider_verification(db, admin, provider_id, VerificationStatus.APPROVED, "provider.approved")
 
 
 @router.post("/providers/{provider_id}/reject", response_model=MessageResponse)
@@ -375,16 +369,12 @@ async def update_report(
     admin: User = Depends(require_roles(UserRole.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> MessageResponse:
-    rep = (
-        await db.execute(select(ProviderReport).where(ProviderReport.id == report_id))
-    ).scalar_one_or_none()
+    rep = (await db.execute(select(ProviderReport).where(ProviderReport.id == report_id))).scalar_one_or_none()
     if rep is None:
         raise NotFoundException("Report not found")
     rep.status = payload.status
     rep.reviewed_by = admin.id
-    await _log_audit(
-        db, admin.id, "report.updated", "provider_report", rep.id, {"status": payload.status.value}
-    )
+    await _log_audit(db, admin.id, "report.updated", "provider_report", rep.id, {"status": payload.status.value})
     await db.commit()
     return MessageResponse(message="Report status updated")
 
@@ -422,9 +412,7 @@ async def update_category(
     admin: User = Depends(require_roles(UserRole.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> MessageResponse:
-    cat = (
-        await db.execute(select(ServiceCategory).where(ServiceCategory.id == category_id))
-    ).scalar_one_or_none()
+    cat = (await db.execute(select(ServiceCategory).where(ServiceCategory.id == category_id))).scalar_one_or_none()
     if cat is None:
         raise NotFoundException("Category not found")
     for k, v in payload.model_dump(exclude_unset=True).items():
@@ -440,9 +428,7 @@ async def get_audit_logs(
     _: User = Depends(require_roles(UserRole.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> list[dict]:
-    logs = (
-        await db.execute(select(AuditLog).order_by(AuditLog.created_at.desc()).limit(limit))
-    ).scalars().all()
+    logs = (await db.execute(select(AuditLog).order_by(AuditLog.created_at.desc()).limit(limit))).scalars().all()
     return [
         {
             "id": log.id,
@@ -465,9 +451,7 @@ async def get_ai_usage(
     total_messages = (
         await db.execute(select(func.count(AIMessage.id)).where(AIMessage.role == "assistant"))
     ).scalar() or 0
-    total_tokens = (
-        await db.execute(select(func.coalesce(func.sum(AIMessage.tokens_used), 0)))
-    ).scalar() or 0
+    total_tokens = (await db.execute(select(func.coalesce(func.sum(AIMessage.tokens_used), 0)))).scalar() or 0
     return {
         "total_assistant_responses": int(total_messages),
         "total_tokens_used": int(total_tokens),
