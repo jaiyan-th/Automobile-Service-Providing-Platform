@@ -1,0 +1,83 @@
+import json
+from functools import lru_cache
+from typing import Any
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DEFAULT_INSECURE_SECRET = "dev-insecure-secret-change-in-production-32chars"
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    APP_NAME: str = "RoadConnect"
+    APP_ENV: str = "development"
+    DEBUG: bool = False
+    API_V1_PREFIX: str = "/api/v1"
+
+    DATABASE_URL: str = "sqlite+aiosqlite:///./roadconnect_dev.db"
+    DATABASE_MIGRATION_URL: str = "sqlite:///./roadconnect_dev.db"
+
+    JWT_SECRET_KEY: str = DEFAULT_INSECURE_SECRET
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+
+    FRONTEND_URL: str = "http://localhost:5173"
+    CORS_ORIGINS: list[str] = ["http://localhost:5173"]
+
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-4o-mini"
+    AI_ENABLED: bool = False
+    AI_MAX_OUTPUT_TOKENS: int = 1000
+
+    EMAIL_ENABLED: bool = False
+    EMAIL_API_KEY: str = ""
+    EMAIL_FROM: str = "noreply@roadconnect.example"
+
+    RATE_LIMIT_ENABLED: bool = True
+    LOG_LEVEL: str = "INFO"
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def parse_cors_origins(cls, v: Any) -> list[str]:
+        if isinstance(v, str):
+            v = v.strip()
+            if v.startswith("["):
+                return json.loads(v)
+            return [origin.strip() for origin in v.split(",") if origin.strip()]
+        return v
+
+    @property
+    def is_postgres(self) -> bool:
+        return self.DATABASE_URL.startswith("postgresql")
+
+    @property
+    def is_production(self) -> bool:
+        return self.APP_ENV.lower() == "production"
+
+    def validate_production_security(self) -> None:
+        if self.is_production and (
+            not self.JWT_SECRET_KEY
+            or self.JWT_SECRET_KEY == DEFAULT_INSECURE_SECRET
+            or len(self.JWT_SECRET_KEY) < 32
+        ):
+            raise RuntimeError(
+                "Production mode requires a strong JWT_SECRET_KEY (at least 32 characters)."
+            )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()

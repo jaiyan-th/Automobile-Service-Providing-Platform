@@ -1,16 +1,20 @@
 # Deployment Guide (Vercel + Render + Neon PostgreSQL)
 
-## 1. Neon PostgreSQL
+## 1. Neon PostgreSQL + PostGIS
 1. Create a Neon project and database `roadconnect`.
-2. Set:
-   - `SPRING_DATASOURCE_URL=jdbc:postgresql://<neon-host>/roadconnect?sslmode=require`
-   - `SPRING_DATASOURCE_USERNAME=<user>`
-   - `SPRING_DATASOURCE_PASSWORD=<password>`
+2. Set `DATABASE_URL` (`postgresql+asyncpg://...?ssl=require`) and `DATABASE_MIGRATION_URL` (`postgresql://...?sslmode=require`).
+3. Run Alembic migrations:
+   ```bash
+   cd backend
+   alembic upgrade head
+   python -m scripts.seed_categories
+   python -m scripts.create_admin
+   ```
 
-## 2. Backend on Render (Docker / Java 21)
+## 2. Backend on Render (Docker / Python FastAPI)
 - Root directory: `backend`
 - Runtime: Docker (`backend/Dockerfile`)
-- Set `APP_PRODUCTION=true`, strong `JWT_SECRET_KEY`, and `CORS_ORIGINS=https://your-vercel-app.vercel.app`.
+- Set `APP_ENV=production`, strong `JWT_SECRET_KEY` (32+ chars), `CORS_ORIGINS=["https://your-vercel-app.vercel.app"]`, and `FRONTEND_URL=https://your-vercel-app.vercel.app`.
 
 ## 3. Frontend on Vercel
 - Root directory: `frontend`

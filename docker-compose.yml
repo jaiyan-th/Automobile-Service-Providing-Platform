@@ -24,9 +24,8 @@ services:
     env_file:
       - ./backend/.env
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/roadconnect
-      SPRING_DATASOURCE_USERNAME: roadconnect
-      SPRING_DATASOURCE_PASSWORD: roadconnect_dev_password
+      DATABASE_URL: postgresql+asyncpg://roadconnect:roadconnect_dev_password@db:5432/roadconnect
+      DATABASE_MIGRATION_URL: postgresql://roadconnect:roadconnect_dev_password@db:5432/roadconnect
     depends_on:
       db:
         condition: service_healthy

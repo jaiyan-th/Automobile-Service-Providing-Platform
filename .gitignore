@@ -1,12 +1,17 @@
-# Java / Maven
-backend/target/
-*.jar
-*.war
-*.class
-*.log
-*.mv.db
-*.trace.db
-*.lock.db
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.db
+*.sqlite3
 
 # Node / Frontend
 node_modules/
