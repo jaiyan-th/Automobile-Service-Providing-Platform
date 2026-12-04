@@ -59,12 +59,12 @@ export function LocationPicker({ onLocationSelected }: { onLocationSelected?: ()
           onClick={handleUseCurrentLocation}
           disabled={detecting}
         >
-          <Compass className="h-4 w-4 text-brand-blue" />
+          <Compass className="h-4 w-4 text-[#056CB8]" />
           {detecting ? 'Detecting GPS...' : 'Use Current Location'}
         </Button>
 
         <div className="relative flex items-center">
-          <MapPin className="pointer-events-none absolute left-2.5 h-4 w-4 text-brand-muted" />
+          <MapPin className="pointer-events-none absolute left-2.5 h-4 w-4 text-[#5C626E]" />
           <select
             aria-label="Select destination city"
             value={locationLabel}
@@ -76,7 +76,7 @@ export function LocationPicker({ onLocationSelected }: { onLocationSelected?: ()
                 onLocationSelected?.();
               }
             }}
-            className="rounded-lg border border-brand-border bg-white py-1.5 pl-8 pr-3 text-xs font-medium text-brand-text focus:border-brand-blue focus:outline-none"
+            className="rounded-[4px] border border-[#D5DCE6] bg-white py-1.5 pl-8 pr-3 text-xs font-medium text-[#010101] focus:border-[#056CB8] focus:outline-none"
           >
             <option value={locationLabel}>{locationLabel}</option>
             {TAMIL_NADU_PRESETS.filter((p) => p.label !== locationLabel).map((preset) => (
@@ -88,7 +88,7 @@ export function LocationPicker({ onLocationSelected }: { onLocationSelected?: ()
         </div>
       </div>
 
-      {statusMsg && <p className="text-xs text-amber-700">{statusMsg}</p>}
+      {statusMsg && <p className="text-xs text-[#854D0E]">{statusMsg}</p>}
     </div>
   );
 }

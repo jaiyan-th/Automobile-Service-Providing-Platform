@@ -88,25 +88,25 @@ export function ProviderDetailsPage() {
   });
 
   if (isLoading) {
-    return <div className="mx-auto max-w-5xl px-4 py-12 text-sm text-brand-muted">Loading...</div>;
+    return <div className="mx-auto max-w-5xl px-4 py-12 text-sm text-[#5C626E]">Loading...</div>;
   }
 
   if (!provider) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-12 text-sm text-red-600">
+      <div className="mx-auto max-w-5xl px-4 py-12 text-sm text-[#E42527]">
         Service provider not found.
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 space-y-8">
       {/* Header Card */}
-      <div className="rounded-3xl border border-brand-border bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 shadow-zoho-card sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-heading text-2xl font-extrabold text-brand-navy sm:text-3xl">
+              <h1 className="font-heading text-2xl font-bold text-[#010101] sm:text-3xl">
                 {provider.business_name}
               </h1>
               {provider.verification_status === 'approved' && (
@@ -117,14 +117,14 @@ export function ProviderDetailsPage() {
               )}
             </div>
 
-            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-brand-muted">
+            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-[#5C626E]">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-4 w-4" />
+                <MapPin className="h-4 w-4 text-[#056CB8]" />
                 {provider.business_address}, {provider.city}, {provider.state} -{' '}
                 {provider.postal_code}
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-brand-text">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+              <span className="inline-flex items-center gap-1 font-semibold text-[#010101]">
+                <Star className="h-4 w-4 fill-[#FED600] text-[#EAB308]" />
                 {provider.average_rating.toFixed(1)} ({provider.review_count} reviews)
               </span>
             </div>
@@ -138,7 +138,7 @@ export function ProviderDetailsPage() {
                 onClick={() => toggleSaveMutation.mutate()}
               >
                 <Bookmark
-                  className={`h-4 w-4 ${provider.is_saved ? 'fill-brand-blue text-brand-blue' : ''}`}
+                  className={`h-4 w-4 ${provider.is_saved ? 'fill-[#056CB8] text-[#056CB8]' : ''}`}
                 />
                 {provider.is_saved ? 'Saved' : 'Save Provider'}
               </Button>
@@ -161,14 +161,14 @@ export function ProviderDetailsPage() {
           </div>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-brand-text">
+        <p className="mt-4 text-sm leading-relaxed text-[#333333]">
           {provider.business_description}
         </p>
 
         <div className="mt-5 flex flex-wrap gap-3">
           <a
             href={buildTelLink(provider.contact_number)}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-blue px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-[4px] bg-[#056CB8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#045796]"
           >
             <Phone className="h-4 w-4" />
             Call {provider.contact_number}
@@ -180,7 +180,7 @@ export function ProviderDetailsPage() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="inline-flex items-center gap-2 rounded-[4px] bg-[#089949] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#077F3D]"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp Enquiry
@@ -194,18 +194,18 @@ export function ProviderDetailsPage() {
       {/* Services & Map */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
-          <div className="rounded-2xl border border-brand-border bg-white p-6">
-            <h2 className="font-heading text-lg font-bold text-brand-navy">Supported Services</h2>
+          <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 shadow-sm">
+            <h2 className="font-heading text-lg font-bold text-[#010101]">Supported Services</h2>
             <div className="mt-4 space-y-3">
               {provider.services.map((svc) => (
                 <div
                   key={svc.id}
-                  className="flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-slate-50 p-3.5"
+                  className="flex items-start justify-between gap-4 rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-3.5"
                 >
                   <div>
-                    <p className="font-semibold text-brand-navy text-sm">{svc.service_name}</p>
+                    <p className="font-semibold text-[#010101] text-sm">{svc.service_name}</p>
                     {svc.description && (
-                      <p className="mt-0.5 text-xs text-brand-muted">{svc.description}</p>
+                      <p className="mt-0.5 text-xs text-[#5C626E]">{svc.description}</p>
                     )}
                     {svc.supports_on_site_service && (
                       <Badge variant="teal" className="mt-2">
@@ -214,7 +214,7 @@ export function ProviderDetailsPage() {
                     )}
                   </div>
                   {svc.indicative_price !== null && svc.indicative_price !== undefined && (
-                    <span className="shrink-0 text-xs font-bold text-brand-navy">
+                    <span className="shrink-0 text-xs font-bold text-[#010101]">
                       From ₹{svc.indicative_price}
                     </span>
                   )}
@@ -224,8 +224,8 @@ export function ProviderDetailsPage() {
           </div>
 
           {/* Reviews */}
-          <div className="rounded-2xl border border-brand-border bg-white p-6 space-y-5">
-            <h2 className="font-heading text-lg font-bold text-brand-navy">
+          <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 space-y-5 shadow-sm">
+            <h2 className="font-heading text-lg font-bold text-[#010101]">
               Customer Reviews ({provider.review_count})
             </h2>
 
@@ -235,14 +235,14 @@ export function ProviderDetailsPage() {
                   e.preventDefault();
                   reviewMutation.mutate();
                 }}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3"
+                className="rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-4 space-y-3"
               >
                 <div className="flex items-center gap-3">
-                  <label className="text-xs font-semibold">Your Rating:</label>
+                  <label className="text-xs font-semibold text-[#010101]">Your Rating:</label>
                   <select
                     value={rating}
                     onChange={(e) => setRating(Number(e.target.value))}
-                    className="rounded-lg border border-brand-border bg-white px-2.5 py-1 text-xs"
+                    className="rounded-[4px] border border-[#D5DCE6] bg-white px-2.5 py-1 text-xs"
                   >
                     {[5, 4, 3, 2, 1].map((r) => (
                       <option key={r} value={r}>
@@ -256,31 +256,31 @@ export function ProviderDetailsPage() {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share your experience with this provider..."
-                  className="w-full rounded-xl border border-brand-border bg-white p-2.5 text-sm"
+                  className="w-full rounded-[4px] border border-[#D5DCE6] bg-white p-2.5 text-sm"
                 />
                 <Button type="submit" size="sm" disabled={reviewMutation.isPending}>
                   Submit Review
                 </Button>
-                {feedbackMsg && <p className="text-xs text-brand-blue">{feedbackMsg}</p>}
+                {feedbackMsg && <p className="text-xs text-[#056CB8]">{feedbackMsg}</p>}
               </form>
             )}
 
             <div className="space-y-3">
               {reviews && reviews.length > 0 ? (
                 reviews.map((rev) => (
-                  <div key={rev.id} className="border-b border-slate-100 pb-3 last:border-0">
+                  <div key={rev.id} className="border-b border-[#E3E6EC] pb-3 last:border-0">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-brand-navy">{rev.customer_name}</span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      <span className="font-semibold text-[#010101]">{rev.customer_name}</span>
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#854D0E]">
+                        <Star className="h-3.5 w-3.5 fill-[#FED600] text-[#EAB308]" />
                         {rev.rating}/5
                       </span>
                     </div>
-                    {rev.comment && <p className="mt-1 text-sm text-brand-muted">{rev.comment}</p>}
+                    {rev.comment && <p className="mt-1 text-sm text-[#5C626E]">{rev.comment}</p>}
                   </div>
                 ))
               ) : (
-                <p className="text-sm text-brand-muted">No reviews yet.</p>
+                <p className="text-sm text-[#5C626E]">No reviews yet.</p>
               )}
             </div>
           </div>
@@ -294,21 +294,21 @@ export function ProviderDetailsPage() {
             heightClass="h-[300px]"
           />
 
-          <div className="rounded-2xl border border-brand-border bg-white p-6">
-            <h3 className="font-heading text-base font-bold text-brand-navy">Operating Hours</h3>
+          <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 shadow-sm">
+            <h3 className="font-heading text-base font-bold text-[#010101]">Operating Hours</h3>
             {provider.operating_hours.length > 0 ? (
               <ul className="mt-3 space-y-2 text-xs">
                 {provider.operating_hours.map((oh) => (
                   <li key={oh.day_of_week} className="flex justify-between">
-                    <span className="font-medium text-brand-text">{DAYS[oh.day_of_week]}</span>
-                    <span className="text-brand-muted">
+                    <span className="font-medium text-[#333333]">{DAYS[oh.day_of_week]}</span>
+                    <span className="text-[#5C626E]">
                       {oh.is_closed ? 'Closed' : `${oh.opening_time} - ${oh.closing_time}`}
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-xs text-brand-muted">
+              <p className="mt-2 text-xs text-[#5C626E]">
                 Operating hours not specified. Contact provider directly.
               </p>
             )}

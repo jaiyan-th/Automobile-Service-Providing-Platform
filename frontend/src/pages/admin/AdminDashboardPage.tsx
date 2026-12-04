@@ -44,14 +44,17 @@ export function AdminDashboardPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
-          <h1 className="flex items-center gap-2 font-heading text-2xl font-bold text-brand-navy">
-            <ShieldCheck className="h-6 w-6 text-brand-blue" />
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">
+            Governance & Verification
+          </p>
+          <h1 className="mt-1 flex items-center gap-2 font-heading text-2xl font-bold text-[#010101]">
+            <ShieldCheck className="h-6 w-6 text-[#056CB8]" />
             Administrator Console
           </h1>
-          <p className="text-sm text-brand-muted">
+          <p className="mt-1 text-sm text-[#5C626E]">
             Verify local providers, moderate reviews, and monitor platform audit logs.
           </p>
         </div>
@@ -69,7 +72,7 @@ export function AdminDashboardPage() {
             <Button
               key={id}
               size="sm"
-              variant={tab === id ? 'primary' : 'outline'}
+              variant={tab === id ? 'blue' : 'outline'}
               onClick={() => setTab(id)}
             >
               {label}
@@ -86,9 +89,9 @@ export function AdminDashboardPage() {
             ['Pending Verifications', dashboardQuery.data.pending_verifications],
             ['Contact Interactions', dashboardQuery.data.total_contact_interactions],
           ].map(([label, val]) => (
-            <div key={String(label)} className="rounded-2xl border border-brand-border bg-white p-5">
-              <p className="text-xs font-medium text-brand-muted">{label}</p>
-              <p className="mt-1 font-heading text-3xl font-extrabold text-brand-navy">{val}</p>
+            <div key={String(label)} className="rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm">
+              <p className="text-xs font-medium text-[#5C626E]">{label}</p>
+              <p className="mt-1 font-heading text-3xl font-extrabold text-[#010101]">{val}</p>
             </div>
           ))}
         </div>
@@ -97,21 +100,21 @@ export function AdminDashboardPage() {
       {tab === 'verifications' && (
         <div className="space-y-4">
           {verificationsQuery.data?.length === 0 ? (
-            <div className="rounded-2xl border border-brand-border bg-white p-8 text-center text-sm text-brand-muted">
+            <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 text-center text-sm text-[#5C626E]">
               No pending verification requests.
             </div>
           ) : (
             verificationsQuery.data?.map((p) => (
               <div
                 key={p.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-border bg-white p-5"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm"
               >
                 <div>
-                  <h3 className="font-heading font-bold text-brand-navy">{p.business_name}</h3>
-                  <p className="text-xs text-brand-muted">
+                  <h3 className="font-heading font-bold text-[#010101]">{p.business_name}</h3>
+                  <p className="text-xs text-[#5C626E]">
                     {p.business_address}, {p.city} · {p.contact_number}
                   </p>
-                  <p className="mt-1 text-xs text-brand-blue">
+                  <p className="mt-1 text-xs text-[#056CB8]">
                     Documents submitted: {p.documents?.length || 0}
                   </p>
                 </div>
@@ -146,9 +149,9 @@ export function AdminDashboardPage() {
       )}
 
       {tab === 'providers' && (
-        <div className="overflow-x-auto rounded-2xl border border-brand-border bg-white">
+        <div className="overflow-x-auto rounded-[6px] border border-[#E3E6EC] bg-white shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-brand-border bg-slate-50 text-xs uppercase text-brand-muted">
+            <thead className="border-b border-[#E3E6EC] bg-[#F3F5F9] text-xs uppercase text-[#5C626E]">
               <tr>
                 <th className="px-4 py-3">Business</th>
                 <th className="px-4 py-3">City</th>
@@ -158,8 +161,8 @@ export function AdminDashboardPage() {
             </thead>
             <tbody>
               {providersQuery.data?.map((p) => (
-                <tr key={p.id} className="border-b border-slate-100 last:border-0">
-                  <td className="px-4 py-3 font-semibold">{p.business_name}</td>
+                <tr key={p.id} className="border-b border-[#E3E6EC] last:border-0">
+                  <td className="px-4 py-3 font-semibold text-[#010101]">{p.business_name}</td>
                   <td className="px-4 py-3">{p.city}</td>
                   <td className="px-4 py-3">
                     <Badge>{p.verification_status}</Badge>
@@ -198,13 +201,13 @@ export function AdminDashboardPage() {
           {reviewsQuery.data?.map((r) => (
             <div
               key={r.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-border bg-white p-4 text-sm"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E3E6EC] bg-white p-4 text-sm shadow-sm"
             >
               <div>
-                <p className="font-semibold">
+                <p className="font-semibold text-[#010101]">
                   {r.provider_name} · {r.rating}/5 by {r.customer_name}
                 </p>
-                <p className="text-brand-muted">{r.comment}</p>
+                <p className="text-[#5C626E]">{r.comment}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Badge>{r.moderation_status}</Badge>
@@ -228,11 +231,11 @@ export function AdminDashboardPage() {
       )}
 
       {tab === 'audit' && (
-        <div className="rounded-2xl border border-brand-border bg-white p-5 space-y-2 text-xs">
+        <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-5 space-y-2 text-xs shadow-sm">
           {auditQuery.data?.map((log) => (
-            <div key={log.id} className="flex justify-between border-b border-slate-100 pb-2">
-              <span className="font-mono font-semibold text-brand-navy">{log.action}</span>
-              <span className="text-brand-muted">
+            <div key={log.id} className="flex justify-between border-b border-[#E3E6EC] pb-2">
+              <span className="font-mono font-semibold text-[#010101]">{log.action}</span>
+              <span className="text-[#5C626E]">
                 {log.resource_type} ({log.resource_id}) · {new Date(log.created_at).toLocaleString()}
               </span>
             </div>

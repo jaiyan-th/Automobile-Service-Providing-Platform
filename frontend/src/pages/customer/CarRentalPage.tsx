@@ -32,13 +32,16 @@ export function CarRentalPage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">
+            Fleet Discovery
+          </p>
+          <h1 className="mt-1 font-heading text-2xl font-bold text-[#010101] sm:text-3xl">
             Car Rentals
           </h1>
-          <p className="text-sm text-brand-muted">
+          <p className="mt-1 text-sm text-[#5C626E]">
             Self-drive and chauffeur-driven vehicles from verified local agencies. Indicative prices
             only — confirm availability directly with the agency.
           </p>
@@ -46,12 +49,12 @@ export function CarRentalPage() {
         <LocationPicker />
       </div>
 
-      <div className="grid gap-3 rounded-2xl border border-brand-border bg-white p-4 sm:grid-cols-3">
+      <div className="grid gap-3 rounded-[6px] border border-[#E3E6EC] bg-white p-4 sm:grid-cols-3 shadow-sm">
         <select
           aria-label="Vehicle type"
           value={vehicleType}
           onChange={(e) => setVehicleType(e.target.value)}
-          className="rounded-xl border border-brand-border bg-slate-50 px-3 py-2.5 text-sm"
+          className="rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2.5 text-sm text-[#010101]"
         >
           <option value="">All Vehicle Types</option>
           <option value="hatchback">Hatchback</option>
@@ -65,7 +68,7 @@ export function CarRentalPage() {
           aria-label="Rental type"
           value={rentalType}
           onChange={(e) => setRentalType(e.target.value)}
-          className="rounded-xl border border-brand-border bg-slate-50 px-3 py-2.5 text-sm"
+          className="rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2.5 text-sm text-[#010101]"
         >
           <option value="">Self-Drive or Chauffeur</option>
           <option value="self_drive">Self-Drive</option>
@@ -76,7 +79,7 @@ export function CarRentalPage() {
           aria-label="Minimum seating"
           value={minSeating}
           onChange={(e) => setMinSeating(e.target.value)}
-          className="rounded-xl border border-brand-border bg-slate-50 px-3 py-2.5 text-sm"
+          className="rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2.5 text-sm text-[#010101]"
         >
           <option value="">Any Seating Capacity</option>
           <option value="4">4+ Seats</option>
@@ -86,21 +89,21 @@ export function CarRentalPage() {
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-brand-muted">Loading vehicles...</p>
+        <p className="text-sm text-[#5C626E]">Loading vehicles...</p>
       ) : vehicles && vehicles.length > 0 ? (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {vehicles.map((v) => (
             <div
               key={v.id}
-              className="flex flex-col justify-between rounded-2xl border border-brand-border bg-white p-5 shadow-sm"
+              className="flex flex-col justify-between rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm transition hover:border-[#056CB8] hover:shadow-zoho-card"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-brand-navy">
+                    <h3 className="font-heading text-lg font-bold text-[#010101]">
                       {v.vehicle_name}
                     </h3>
-                    <p className="text-xs text-brand-muted">
+                    <p className="text-xs text-[#5C626E]">
                       {v.provider_name} · {v.provider_city}
                       {v.distance_km !== null && v.distance_km !== undefined
                         ? ` · ${v.distance_km} km away`
@@ -126,14 +129,14 @@ export function CarRentalPage() {
                   <Badge variant="teal">{v.rental_type.replace('_', ' ')}</Badge>
                 </div>
 
-                <div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs">
+                <div className="mt-4 rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-3 text-xs">
                   {v.indicative_daily_price ? (
-                    <p className="font-semibold text-brand-navy">
+                    <p className="font-semibold text-[#010101]">
                       Indicative: ₹{v.indicative_daily_price}/day
                       {v.indicative_hourly_price ? ` · ₹${v.indicative_hourly_price}/hr` : ''}
                     </p>
                   ) : (
-                    <p className="text-brand-muted">Contact provider for indicative pricing</p>
+                    <p className="text-[#5C626E]">Contact provider for indicative pricing</p>
                   )}
                 </div>
               </div>
@@ -142,7 +145,7 @@ export function CarRentalPage() {
                 {v.provider_contact_number && (
                   <a
                     href={buildTelLink(v.provider_contact_number)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-blue px-3 py-2 text-xs font-semibold text-white"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[4px] bg-[#056CB8] px-3 py-2 text-xs font-semibold text-white hover:bg-[#045796]"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     Call
@@ -156,7 +159,7 @@ export function CarRentalPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[4px] bg-[#089949] px-3 py-2 text-xs font-semibold text-white hover:bg-[#077F3D]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     WhatsApp
@@ -167,7 +170,7 @@ export function CarRentalPage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-brand-border bg-white p-8 text-center text-sm text-brand-muted">
+        <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 text-center text-sm text-[#5C626E]">
           No rental vehicles matched your filters.
         </div>
       )}

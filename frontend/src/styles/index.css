@@ -5,25 +5,35 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color: #333333;
+    background-color: #F8F9FB;
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #F8FAFC;
-    color: #1E293B;
+    font-family: 'Zoho Puvi', 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8F9FB;
+    color: #333333;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-family: 'Zoho Puvi', 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    color: #010101;
+    letter-spacing: -0.02em;
   }
 }
 
+.bg-zoho-dots {
+  background-image: radial-gradient(#D5DCE6 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
 .bg-grid-light {
-  background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+  background-image: radial-gradient(#D5DCE6 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .leaflet-container {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Zoho Puvi', 'DM Sans', system-ui, sans-serif;
   z-index: 1;
 }

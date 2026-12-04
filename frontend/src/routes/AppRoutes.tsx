@@ -37,7 +37,7 @@ export function AppRoutes() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[50vh] items-center justify-center text-sm text-brand-muted">
+        <div className="flex min-h-[50vh] items-center justify-center text-sm text-[#5C626E]">
           Loading page...
         </div>
       }
@@ -59,16 +59,14 @@ export function AppRoutes() {
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/verify-email" element={<VerifyEmailPage />} />
 
-          {/* Discovery */}
-          <Route path="/explore" element={<ExplorePage />} />
-          <Route path="/rentals" element={<CarRentalPage />} />
-          <Route path="/cabs" element={<CabServicesPage />} />
-          <Route path="/roadside-assistance" element={<RoadsidePage />} />
-          <Route path="/continue-journey" element={<ContinueJourneyPage />} />
-          <Route path="/providers/:providerId" element={<ProviderDetailsPage />} />
-
-          {/* Authenticated Customer & General */}
+          {/* Mandatory Sign-In for All Features */}
           <Route element={<ProtectedRoute />}>
+            <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/rentals" element={<CarRentalPage />} />
+            <Route path="/cabs" element={<CabServicesPage />} />
+            <Route path="/roadside-assistance" element={<RoadsidePage />} />
+            <Route path="/continue-journey" element={<ContinueJourneyPage />} />
+            <Route path="/providers/:providerId" element={<ProviderDetailsPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/saved-providers" element={<DashboardPage />} />
