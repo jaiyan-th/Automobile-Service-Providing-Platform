@@ -18,7 +18,6 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { AutomobileAssistanceIllustration } from '@/components/animations/AutomobileAssistanceIllustration';
 import { FadeInUp } from '@/components/animations/MotionPrimitives';
 import { LocationPicker } from '@/components/common/LocationPicker';
 import { Button } from '@/components/ui/Button';
@@ -123,8 +122,6 @@ export function HomePage() {
           <div className="h-[3px] w-10 bg-[#E42527]" />
           <p className="text-[14px] leading-relaxed text-[#5C626E]">{t('hero.subheadline')}</p>
         </div>
-
-        <AutomobileAssistanceIllustration />
 
         <div className="grid grid-cols-2 gap-2.5">
           <Link to={gatedLink('/explore')} state={gatedState('/explore')}>
