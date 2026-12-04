@@ -1,0 +1,10 @@
+{
+  "name": "RoadConnect — Travel & Roadside Support",
+  "short_name": "RoadConnect",
+  "description": "Verified car rentals, cab services, and on-site roadside assistance.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F9FB",
+  "theme_color": "#056CB8",
+  "orientation": "portrait"
+}

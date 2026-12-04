@@ -83,8 +83,8 @@ export function ExplorePage() {
 
       {/* Zoho-style Filters Bar */}
       <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-4 shadow-sm space-y-4">
-        <div className="grid gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-4">
+        <div className="grid grid-cols-1 gap-3">
+          <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#5C626E]" />
             <input
               type="text"
@@ -98,7 +98,7 @@ export function ExplorePage() {
             />
           </div>
 
-          <div className="md:col-span-3">
+          <div>
             <select
               aria-label="Filter by category"
               value={category}
@@ -116,7 +116,7 @@ export function ExplorePage() {
             </select>
           </div>
 
-          <div className="md:col-span-2">
+          <div>
             <select
               aria-label="Search radius"
               value={radiusKm}
@@ -133,7 +133,7 @@ export function ExplorePage() {
             </select>
           </div>
 
-          <div className="md:col-span-3 flex items-center justify-end gap-2">
+          <div className="flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => setViewMode('list')}
@@ -210,7 +210,7 @@ export function ExplorePage() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4">
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <ProviderCardSkeleton key={n} />
           ))}
@@ -238,7 +238,7 @@ export function ExplorePage() {
           />
         ) : (
           <>
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4">
               {data.items.map((provider) => (
                 <ProviderCard key={provider.id} provider={provider} />
               ))}

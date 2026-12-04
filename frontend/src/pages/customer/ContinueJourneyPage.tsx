@@ -98,13 +98,13 @@ export function ContinueJourneyPage() {
           Nearby Cab Services
         </h2>
         {cabsQuery.isLoading ? (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4">
             {[1, 2, 3].map((n) => (
               <ProviderCardSkeleton key={n} />
             ))}
           </div>
         ) : cabsQuery.data && cabsQuery.data.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4">
             {cabsQuery.data.map((p) => (
               <ProviderCard key={p.id} provider={p} />
             ))}
@@ -123,7 +123,7 @@ export function ContinueJourneyPage() {
         {rentalsQuery.isLoading ? (
           <p className="text-sm text-[#5C626E]">Loading replacement vehicles...</p>
         ) : rentalsQuery.data && rentalsQuery.data.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4">
             {rentalsQuery.data.map((v) => (
               <div
                 key={v.id}

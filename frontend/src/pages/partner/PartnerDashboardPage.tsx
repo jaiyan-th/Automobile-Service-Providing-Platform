@@ -167,7 +167,7 @@ export function PartnerDashboardPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6">
         {/* Manage Services */}
         <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 space-y-4 shadow-sm">
           <h2 className="font-heading text-lg font-bold text-[#010101]">Supported Services</h2>

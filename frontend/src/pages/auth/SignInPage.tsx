@@ -57,8 +57,8 @@ export function SignInPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-5xl items-center px-4 py-12 sm:px-6">
-      <div className="grid w-full overflow-hidden rounded-[6px] border border-[#E3E6EC] bg-white shadow-zoho-float lg:grid-cols-2">
-        <div className="hidden flex-col justify-between border-r border-[#E3E6EC] bg-[#F3F5F9] p-10 text-[#010101] lg:flex">
+      <div className="grid w-full grid-cols-1 overflow-hidden rounded-[6px] border border-[#E3E6EC] bg-white shadow-zoho-float">
+        <div className="hidden">
           <BrandLogo />
           <div className="space-y-4">
             <div className="h-[3px] w-10 bg-[#E42527]" />
