@@ -36,7 +36,7 @@ export function DashboardPage() {
       </div>
 
       {/* Quick Actions */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3">
         {[
           {
             to: '/explore',
@@ -98,7 +98,7 @@ export function DashboardPage() {
         </div>
 
         {savedProviders && savedProviders.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4">
             {savedProviders.map((sp) => (
               <Link
                 key={sp.provider_id}

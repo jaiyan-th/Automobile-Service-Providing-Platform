@@ -192,8 +192,8 @@ export function ProviderDetailsPage() {
       </div>
 
       {/* Services & Map */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6">
+        <div className="space-y-6">
           <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 shadow-sm">
             <h2 className="font-heading text-lg font-bold text-[#010101]">Supported Services</h2>
             <div className="mt-4 space-y-3">
@@ -286,7 +286,7 @@ export function ProviderDetailsPage() {
           </div>
         </div>
 
-        <div className="space-y-6 lg:col-span-5">
+        <div className="space-y-6">
           <ProviderMap
             providers={[provider]}
             center={[provider.latitude, provider.longitude]}

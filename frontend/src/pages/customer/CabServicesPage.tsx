@@ -47,13 +47,13 @@ export function CabServicesPage() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4">
           {[1, 2, 3].map((n) => (
             <ProviderCardSkeleton key={n} />
           ))}
         </div>
       ) : data && data.items.length > 0 ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4">
           {data.items.map((p) => (
             <ProviderCard key={p.id} provider={p} />
           ))}

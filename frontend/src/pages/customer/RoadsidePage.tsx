@@ -96,7 +96,7 @@ export function RoadsidePage() {
       </div>
 
       {/* Zoho-style Crisp Problem Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3">
         {PROBLEMS.map((prob) => {
           const Icon = prob.icon;
           const active = selectedProblem === prob.id;
@@ -134,13 +134,13 @@ export function RoadsidePage() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4">
           {[1, 2, 3, 4].map((n) => (
             <ProviderCardSkeleton key={n} />
           ))}
         </div>
       ) : data && data.items.length > 0 ? (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4">
           {data.items.map((provider) => (
             <ProviderCard
               key={provider.id}

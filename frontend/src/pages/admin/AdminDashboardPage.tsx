@@ -82,7 +82,7 @@ export function AdminDashboardPage() {
       </div>
 
       {tab === 'overview' && dashboardQuery.data && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4">
           {[
             ['Total Users', dashboardQuery.data.total_users],
             ['Approved Providers', dashboardQuery.data.approved_providers],

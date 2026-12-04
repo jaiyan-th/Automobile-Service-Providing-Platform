@@ -49,7 +49,7 @@ export function CarRentalPage() {
         <LocationPicker />
       </div>
 
-      <div className="grid gap-3 rounded-[6px] border border-[#E3E6EC] bg-white p-4 sm:grid-cols-3 shadow-sm">
+      <div className="grid grid-cols-1 gap-3 rounded-[6px] border border-[#E3E6EC] bg-white p-4 shadow-sm">
         <select
           aria-label="Vehicle type"
           value={vehicleType}
@@ -91,7 +91,7 @@ export function CarRentalPage() {
       {isLoading ? (
         <p className="text-sm text-[#5C626E]">Loading vehicles...</p>
       ) : vehicles && vehicles.length > 0 ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4">
           {vehicles.map((v) => (
             <div
               key={v.id}
