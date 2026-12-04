@@ -22,15 +22,21 @@ export function ForgotPasswordPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <div className="rounded-3xl border border-brand-border bg-white p-8 shadow-sm">
-        <h1 className="font-heading text-2xl font-bold text-brand-navy">Forgot Password</h1>
-        <p className="mt-1 text-sm text-brand-muted">
+      <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 shadow-zoho-card">
+        <h1 className="font-heading text-2xl font-bold text-[#010101]">Forgot Password</h1>
+        <p className="mt-1 text-sm text-[#5C626E]">
           Enter your email to receive a password reset link.
         </p>
         {message && (
-          <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-700">{message}</div>
+          <div className="mt-4 rounded-[4px] border border-[#B7E4C7] bg-[#E6F6EC] p-3 text-xs text-[#089949]">
+            {message}
+          </div>
         )}
-        {error && <div className="mt-4 rounded-xl bg-red-50 p-3 text-xs text-red-700">{error}</div>}
+        {error && (
+          <div className="mt-4 rounded-[4px] border border-[#FAC5C5] bg-[#FDECEC] p-3 text-xs text-[#E42527]">
+            {error}
+          </div>
+        )}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <input
             type="email"
@@ -38,7 +44,7 @@ export function ForgotPasswordPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+            className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm focus:border-[#056CB8] focus:bg-white focus:outline-none"
           />
           <Button type="submit" className="w-full">
             Send Reset Link
@@ -72,17 +78,21 @@ export function ResetPasswordPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <div className="rounded-3xl border border-brand-border bg-white p-8 shadow-sm">
-        <h1 className="font-heading text-2xl font-bold text-brand-navy">Reset Password</h1>
+      <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 shadow-zoho-card">
+        <h1 className="font-heading text-2xl font-bold text-[#010101]">Reset Password</h1>
         {status && (
-          <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-700">
+          <div className="mt-4 rounded-[4px] border border-[#B7E4C7] bg-[#E6F6EC] p-3 text-xs text-[#089949]">
             {status}{' '}
             <Link to="/signin" className="font-semibold underline">
               Sign In
             </Link>
           </div>
         )}
-        {error && <div className="mt-4 rounded-xl bg-red-50 p-3 text-xs text-red-700">{error}</div>}
+        {error && (
+          <div className="mt-4 rounded-[4px] border border-[#FAC5C5] bg-[#FDECEC] p-3 text-xs text-[#E42527]">
+            {error}
+          </div>
+        )}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <input
             type="password"
@@ -91,7 +101,7 @@ export function ResetPasswordPage() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="New strong password"
-            className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+            className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm focus:border-[#056CB8] focus:bg-white focus:outline-none"
           />
           <Button type="submit" className="w-full">
             Update Password
@@ -120,9 +130,9 @@ export function VerifyEmailPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16 text-center">
-      <div className="rounded-3xl border border-brand-border bg-white p-8 shadow-sm">
-        <h1 className="font-heading text-2xl font-bold text-brand-navy">Email Verification</h1>
-        <p className="mt-3 text-sm text-brand-muted">{status}</p>
+      <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 shadow-zoho-card">
+        <h1 className="font-heading text-2xl font-bold text-[#010101]">Email Verification</h1>
+        <p className="mt-3 text-sm text-[#5C626E]">{status}</p>
         <Link to="/signin" className="mt-6 inline-block">
           <Button>Go to Sign In</Button>
         </Link>

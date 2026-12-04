@@ -49,22 +49,25 @@ export function ContinueJourneyPage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
           {fromProviderId && (
             <Link
               to={`/providers/${fromProviderId}`}
-              className="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-blue hover:underline"
+              className="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-[#056CB8] hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Return to Mechanic Listing
             </Link>
           )}
-          <h1 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F0483E]">
+            Backup Transport
+          </p>
+          <h1 className="mt-1 font-heading text-2xl font-bold text-[#010101] sm:text-3xl">
             Continue Your Journey
           </h1>
-          <p className="mt-1 text-sm text-brand-muted">
+          <p className="mt-1 text-sm text-[#5C626E]">
             If your vehicle cannot be repaired immediately, discover nearby cabs and rental cars
             from your current location.
           </p>
@@ -72,14 +75,14 @@ export function ContinueJourneyPage() {
         <LocationPicker />
       </div>
 
-      <div className="flex items-center gap-3 rounded-2xl border border-brand-border bg-white p-4">
-        <label className="text-xs font-semibold text-brand-navy">
+      <div className="flex items-center gap-3 rounded-[6px] border border-[#E3E6EC] bg-white p-4 shadow-sm">
+        <label className="text-xs font-semibold text-[#010101]">
           Passengers / Seating needed:
         </label>
         <select
           value={minSeating}
           onChange={(e) => setMinSeating(e.target.value)}
-          className="rounded-xl border border-brand-border bg-slate-50 px-3 py-2 text-sm"
+          className="rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2 text-sm text-[#010101]"
         >
           <option value="">Any Capacity</option>
           <option value="4">4+ Passengers</option>
@@ -90,8 +93,8 @@ export function ContinueJourneyPage() {
 
       {/* Nearby Cabs */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-brand-navy">
-          <Navigation className="h-5 w-5 text-brand-teal" />
+        <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-[#010101]">
+          <Navigation className="h-5 w-5 text-[#089949]" />
           Nearby Cab Services
         </h2>
         {cabsQuery.isLoading ? (
@@ -107,32 +110,32 @@ export function ContinueJourneyPage() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-brand-muted">No cab providers found in this radius.</p>
+          <p className="text-sm text-[#5C626E]">No cab providers found in this radius.</p>
         )}
       </section>
 
       {/* Nearby Rental Vehicles */}
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-brand-navy">
-          <Car className="h-5 w-5 text-brand-blue" />
+        <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-[#010101]">
+          <Car className="h-5 w-5 text-[#056CB8]" />
           Available Replacement Rental Cars
         </h2>
         {rentalsQuery.isLoading ? (
-          <p className="text-sm text-brand-muted">Loading replacement vehicles...</p>
+          <p className="text-sm text-[#5C626E]">Loading replacement vehicles...</p>
         ) : rentalsQuery.data && rentalsQuery.data.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {rentalsQuery.data.map((v) => (
               <div
                 key={v.id}
-                className="rounded-2xl border border-brand-border bg-white p-5 shadow-sm"
+                className="rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm hover:border-[#056CB8]"
               >
-                <h3 className="font-heading font-bold text-brand-navy">{v.vehicle_name}</h3>
-                <p className="text-xs text-brand-muted">
+                <h3 className="font-heading font-bold text-[#010101]">{v.vehicle_name}</h3>
+                <p className="text-xs text-[#5C626E]">
                   {v.provider_name} · {v.seating_capacity} Seats · {v.rental_type.replace('_', ' ')}
                 </p>
                 <Link
                   to={`/providers/${v.provider_id}`}
-                  className="mt-3 inline-block text-xs font-semibold text-brand-blue hover:underline"
+                  className="mt-3 inline-block text-xs font-semibold text-[#056CB8] hover:underline"
                 >
                   View Agency & Contact →
                 </Link>
@@ -140,7 +143,7 @@ export function ContinueJourneyPage() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-brand-muted">No rental vehicles matched your capacity filter.</p>
+          <p className="text-sm text-[#5C626E]">No rental vehicles matched your capacity filter.</p>
         )}
       </section>
     </div>

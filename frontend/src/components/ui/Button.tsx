@@ -2,24 +2,27 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'teal';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'teal' | 'blue' | 'yellow';
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
 }
 
 const variantStyles: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary: 'bg-brand-blue text-white hover:bg-blue-700 shadow-sm',
-  secondary: 'bg-brand-navy text-white hover:bg-slate-800 shadow-sm',
-  teal: 'bg-brand-teal text-white hover:bg-teal-700 shadow-sm',
-  outline: 'border border-brand-border bg-white text-brand-text hover:bg-slate-50',
-  ghost: 'text-brand-text hover:bg-slate-100',
-  danger: 'bg-brand-emergency text-white hover:bg-red-700 shadow-sm',
+  primary: 'bg-[#F0483E] text-white hover:bg-[#D93B32] shadow-zoho-red',
+  blue: 'bg-[#056CB8] text-white hover:bg-[#045796] shadow-sm',
+  secondary: 'bg-[#010101] text-white hover:bg-[#222222] shadow-sm',
+  teal: 'bg-[#089949] text-white hover:bg-[#077F3D] shadow-sm',
+  yellow: 'bg-[#FED600] text-[#010101] hover:bg-[#F2C900] shadow-sm',
+  outline:
+    'border border-[#D5DCE6] bg-white text-[#010101] hover:border-[#056CB8] hover:text-[#056CB8]',
+  ghost: 'text-[#333333] hover:bg-[#F3F5F9]',
+  danger: 'bg-[#E42527] text-white hover:bg-[#C81E20] shadow-sm',
 };
 
 const sizeStyles: Record<NonNullable<ButtonProps['size']>, string> = {
-  sm: 'px-3 py-1.5 text-xs rounded-lg',
-  md: 'px-4 py-2.5 text-sm rounded-xl',
-  lg: 'px-6 py-3 text-base rounded-xl',
+  sm: 'px-3.5 py-1.5 text-xs rounded-[4px]',
+  md: 'px-5 py-2.5 text-sm rounded-[4px]',
+  lg: 'px-6 py-3 text-[15px] rounded-[4px]',
 };
 
 export function Button({
@@ -32,7 +35,7 @@ export function Button({
   return (
     <button
       className={clsx(
-        'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2',
+        'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#056CB8] focus-visible:ring-offset-2',
         variantStyles[variant],
         sizeStyles[size],
         className,

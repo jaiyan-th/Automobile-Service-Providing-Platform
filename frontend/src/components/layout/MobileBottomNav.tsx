@@ -15,7 +15,7 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-brand-border bg-white/95 py-2 backdrop-blur-md lg:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-[#E3E6EC] bg-white/95 py-2 backdrop-blur-md lg:hidden">
       {items.map((item) => {
         const Icon = item.icon;
         return (
@@ -24,7 +24,7 @@ export function MobileBottomNav() {
             to={item.to}
             className={({ isActive }) =>
               `flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium ${
-                isActive ? 'text-brand-blue' : 'text-brand-muted'
+                isActive ? 'text-[#F0483E]' : 'text-[#5C626E]'
               }`
             }
           >

@@ -54,14 +54,14 @@ export function ProviderCard({ provider, problemLabel }: ProviderCardProps) {
   };
 
   return (
-    <div className="group flex flex-col justify-between rounded-2xl border border-brand-border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div className="group flex flex-col justify-between rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#056CB8] hover:shadow-zoho-card">
       <div>
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to={`/providers/${provider.id}`}
-                className="font-heading text-lg font-bold text-brand-navy hover:text-brand-blue"
+                className="font-heading text-[17px] font-bold text-[#010101] hover:text-[#056CB8]"
               >
                 {provider.business_name}
               </Link>
@@ -72,16 +72,16 @@ export function ProviderCard({ provider, problemLabel }: ProviderCardProps) {
                 </Badge>
               )}
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-brand-muted">
+            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#5C626E]">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5" />
+                <MapPin className="h-3.5 w-3.5 text-[#056CB8]" />
                 {provider.city}
                 {provider.distance_km !== null && provider.distance_km !== undefined
                   ? ` · ${provider.distance_km} km away`
                   : ''}
               </span>
-              <span className="inline-flex items-center gap-1 font-medium text-brand-text">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              <span className="inline-flex items-center gap-1 font-semibold text-[#010101]">
+                <Star className="h-3.5 w-3.5 fill-[#FED600] text-[#EAB308]" />
                 {provider.average_rating > 0 ? provider.average_rating.toFixed(1) : 'New'} (
                 {provider.review_count})
               </span>
@@ -91,7 +91,9 @@ export function ProviderCard({ provider, problemLabel }: ProviderCardProps) {
           <Badge variant={avail.variant}>{avail.label}</Badge>
         </div>
 
-        <p className="mt-3 line-clamp-2 text-sm text-brand-muted">{provider.business_description}</p>
+        <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-[#5C626E]">
+          {provider.business_description}
+        </p>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {provider.supports_on_site_service && (
@@ -106,20 +108,20 @@ export function ProviderCard({ provider, problemLabel }: ProviderCardProps) {
         </div>
 
         {provider.is_availability_stale && (
-          <p className="mt-2 text-[11px] text-amber-700">
+          <p className="mt-2 text-[11px] text-[#854D0E]">
             Availability status has not been updated recently — please confirm via call.
           </p>
         )}
       </div>
 
-      <div className="mt-4 border-t border-slate-100 pt-3">
+      <div className="mt-4 border-t border-[#E3E6EC] pt-3">
         {latitude !== null && longitude !== null && (
-          <label className="mb-2.5 flex cursor-pointer items-center gap-2 text-xs text-brand-muted">
+          <label className="mb-2.5 flex cursor-pointer items-center gap-2 text-xs text-[#5C626E]">
             <input
               type="checkbox"
               checked={shareCoords}
               onChange={(e) => setShareCoords(e.target.checked)}
-              className="rounded border-slate-300 text-brand-blue focus:ring-brand-blue"
+              className="rounded-[2px] border-[#D5DCE6] text-[#056CB8] focus:ring-[#056CB8]"
             />
             Include my GPS coordinates in WhatsApp message
           </label>
@@ -129,7 +131,7 @@ export function ProviderCard({ provider, problemLabel }: ProviderCardProps) {
           <a
             href={buildTelLink(provider.contact_number)}
             onClick={() => trackInteraction('call')}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-blue px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[4px] bg-[#056CB8] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#045796]"
           >
             <Phone className="h-3.5 w-3.5" />
             Call
@@ -139,14 +141,14 @@ export function ProviderCard({ provider, problemLabel }: ProviderCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackInteraction('whatsapp')}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[4px] bg-[#089949] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#077F3D]"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             WhatsApp
           </a>
           <Link
             to={`/providers/${provider.id}`}
-            className="inline-flex items-center justify-center rounded-xl border border-brand-border px-3 py-2 text-xs font-semibold text-brand-text transition hover:bg-slate-50"
+            className="inline-flex items-center justify-center rounded-[4px] border border-[#D5DCE6] bg-white px-3 py-2 text-xs font-semibold text-[#010101] transition hover:border-[#056CB8] hover:text-[#056CB8]"
           >
             Details
           </Link>

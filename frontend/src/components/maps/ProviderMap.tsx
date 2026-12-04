@@ -31,7 +31,7 @@ export function ProviderMap({
     providers.length > 0 && !center ? [providers[0].latitude, providers[0].longitude] : center;
 
   return (
-    <div className={`overflow-hidden rounded-2xl border border-brand-border shadow-sm ${heightClass}`}>
+    <div className={`overflow-hidden rounded-[6px] border border-[#E3E6EC] shadow-sm ${heightClass}`}>
       <MapContainer center={mapCenter} zoom={zoom} className="h-full w-full">
         <TileLayer attribution={env.mapAttribution} url={env.mapTileUrl} />
         {providers.map((p) => (

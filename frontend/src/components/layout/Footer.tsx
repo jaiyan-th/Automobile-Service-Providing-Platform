@@ -1,104 +1,146 @@
-import { Car } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { BrandLogo } from '@/components/common/BrandLogo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-600">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-brand-blue">
-                <Car className="h-4 w-4" />
-              </div>
-              <span className="font-heading text-lg font-bold text-slate-900">RoadConnect</span>
-            </div>
-            <p className="mt-3 text-sm text-slate-500">
+    <footer className="bg-[#0B0D17] text-[#A1A7B3]">
+      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <BrandLogo theme="dark" />
+            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-[#A1A7B3]">
               Your Journey. Your Ride. Your Roadside Support. Connecting travellers across Tamil
               Nadu with verified local rentals, cabs, and on-site mechanics.
             </p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-[4px] border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-white/80">
+              <span className="h-2 w-2 rounded-full bg-[#089949]" />
+              Direct Call & WhatsApp · Zero Middleman Fees
+            </div>
           </div>
 
-          <div>
-            <h4 className="font-heading text-sm font-semibold text-slate-900">Services</h4>
-            <ul className="mt-3 space-y-2 text-sm text-slate-500">
+          <div className="md:col-span-2">
+            <h4 className="font-heading text-[13px] font-bold uppercase tracking-wider text-white">
+              Apps & Services
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-[13px]">
               <li>
-                <Link to="/explore" className="hover:text-brand-blue">
+                <Link to="/explore" className="transition-colors hover:text-[#FED600]">
                   Explore Services
                 </Link>
               </li>
               <li>
-                <Link to="/rentals" className="hover:text-brand-blue">
+                <Link to="/rentals" className="transition-colors hover:text-[#FED600]">
                   Car Rentals
                 </Link>
               </li>
               <li>
-                <Link to="/cabs" className="hover:text-brand-blue">
+                <Link to="/cabs" className="transition-colors hover:text-[#FED600]">
                   Cab Services
                 </Link>
               </li>
               <li>
-                <Link to="/roadside-assistance" className="hover:text-brand-blue">
+                <Link to="/roadside-assistance" className="transition-colors hover:text-[#FED600]">
                   Roadside Assistance
                 </Link>
               </li>
               <li>
-                <Link to="/continue-journey" className="hover:text-brand-blue">
+                <Link to="/continue-journey" className="transition-colors hover:text-[#FED600]">
                   Continue Your Journey
+                </Link>
+              </li>
+              <li>
+                <Link to="/ai-assistant" className="transition-colors hover:text-[#FED600]">
+                  RoadConnect AI
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-heading text-sm font-semibold text-slate-900">Company</h4>
-            <ul className="mt-3 space-y-2 text-sm text-slate-500">
+          <div className="md:col-span-3">
+            <h4 className="font-heading text-[13px] font-bold uppercase tracking-wider text-white">
+              Breakdown Support
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-[13px]">
               <li>
-                <Link to="/about" className="hover:text-brand-blue">
+                <Link
+                  to="/roadside-assistance?problem=tyre_puncture"
+                  className="transition-colors hover:text-[#FED600]"
+                >
+                  Tyre Puncture Assistance
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/roadside-assistance?problem=battery_failure"
+                  className="transition-colors hover:text-[#FED600]"
+                >
+                  Battery Jump-Start
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/roadside-assistance?problem=engine_breakdown"
+                  className="transition-colors hover:text-[#FED600]"
+                >
+                  Engine & Recovery Towing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/roadside-assistance?problem=starting_issue"
+                  className="transition-colors hover:text-[#FED600]"
+                >
+                  Starting & Ignition Help
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h4 className="font-heading text-[13px] font-bold uppercase tracking-wider text-white">
+              Company & Legal
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-[13px]">
+              <li>
+                <Link to="/about" className="transition-colors hover:text-[#FED600]">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="hover:text-brand-blue">
+                <Link to="/faq" className="transition-colors hover:text-[#FED600]">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-brand-blue">
+                <Link to="/contact" className="transition-colors hover:text-[#FED600]">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/signup?role=provider" className="hover:text-brand-blue">
+                <Link to="/signup?role=provider" className="transition-colors hover:text-[#FED600]">
                   Become a Partner
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-heading text-sm font-semibold text-slate-900">Legal</h4>
-            <ul className="mt-3 space-y-2 text-sm text-slate-500">
               <li>
-                <Link to="/privacy" className="hover:text-brand-blue">
+                <Link to="/privacy" className="transition-colors hover:text-[#FED600]">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-brand-blue">
+                <Link to="/terms" className="transition-colors hover:text-[#FED600]">
                   Terms & Conditions
                 </Link>
               </li>
             </ul>
-            <p className="mt-4 text-xs text-slate-400">
-              Note: Bookings and pricing are confirmed directly between customers and providers via
-              phone or WhatsApp.
-            </p>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-100 pt-6 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} RoadConnect. All rights reserved.
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-[12px] text-[#7E8594] sm:flex-row">
+          <p>© {new Date().getFullYear()} RoadConnect. All rights reserved.</p>
+          <p className="text-center sm:text-right">
+            Bookings and pricing are confirmed directly between customers and providers via phone or
+            WhatsApp.
+          </p>
         </div>
       </div>
     </footer>

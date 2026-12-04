@@ -85,10 +85,10 @@ export function PartnerDashboardPage() {
   if (profileQuery.isError) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center space-y-4">
-        <h1 className="font-heading text-2xl font-bold text-brand-navy">
+        <h1 className="font-heading text-2xl font-bold text-[#010101]">
           Complete Your Business Onboarding
         </h1>
-        <p className="text-sm text-brand-muted">
+        <p className="text-sm text-[#5C626E]">
           You have not created your RoadConnect provider profile yet.
         </p>
         <Link to="/partner/register">
@@ -104,11 +104,11 @@ export function PartnerDashboardPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white border border-brand-border p-6 shadow-sm">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E3E6EC] bg-white p-6 shadow-sm">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="font-heading text-2xl font-bold text-brand-navy">
+            <h1 className="font-heading text-2xl font-bold text-[#010101]">
               {profile.business_name}
             </h1>
             <Badge
@@ -123,18 +123,18 @@ export function PartnerDashboardPage() {
               Verification: {profile.verification_status}
             </Badge>
           </div>
-          <p className="mt-1 text-xs text-brand-muted">
+          <p className="mt-1 text-xs text-[#5C626E]">
             {profile.business_address}, {profile.city}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-brand-muted">Availability:</span>
+          <span className="text-xs font-semibold text-[#5C626E]">Availability:</span>
           {(['available', 'busy', 'unavailable'] as const).map((st) => (
             <Button
               key={st}
               size="sm"
-              variant={profile.availability_status === st ? 'primary' : 'outline'}
+              variant={profile.availability_status === st ? 'blue' : 'outline'}
               onClick={() => availabilityMutation.mutate(st)}
             >
               {st.charAt(0).toUpperCase() + st.slice(1)}
@@ -146,21 +146,21 @@ export function PartnerDashboardPage() {
       {/* Enquiry Analytics */}
       {analyticsQuery.data && (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-brand-border bg-white p-5">
-            <p className="text-xs font-medium text-brand-muted">Profile Views</p>
-            <p className="mt-1 font-heading text-3xl font-extrabold text-brand-navy">
+          <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm">
+            <p className="text-xs font-medium text-[#5C626E]">Profile Views</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold text-[#010101]">
               {analyticsQuery.data.profile_views}
             </p>
           </div>
-          <div className="rounded-2xl border border-brand-border bg-white p-5">
-            <p className="text-xs font-medium text-brand-muted">Call Enquiries (Clicks)</p>
-            <p className="mt-1 font-heading text-3xl font-extrabold text-brand-blue">
+          <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm">
+            <p className="text-xs font-medium text-[#5C626E]">Call Enquiries (Clicks)</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold text-[#056CB8]">
               {analyticsQuery.data.call_enquiries}
             </p>
           </div>
-          <div className="rounded-2xl border border-brand-border bg-white p-5">
-            <p className="text-xs font-medium text-brand-muted">WhatsApp Enquiries (Clicks)</p>
-            <p className="mt-1 font-heading text-3xl font-extrabold text-emerald-600">
+          <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-sm">
+            <p className="text-xs font-medium text-[#5C626E]">WhatsApp Enquiries (Clicks)</p>
+            <p className="mt-1 font-heading text-3xl font-extrabold text-[#089949]">
               {analyticsQuery.data.whatsapp_enquiries}
             </p>
           </div>
@@ -169,14 +169,14 @@ export function PartnerDashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Manage Services */}
-        <div className="rounded-2xl border border-brand-border bg-white p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-brand-navy">Supported Services</h2>
+        <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 space-y-4 shadow-sm">
+          <h2 className="font-heading text-lg font-bold text-[#010101]">Supported Services</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               addServiceMutation.mutate();
             }}
-            className="space-y-3 rounded-xl bg-slate-50 p-4"
+            className="space-y-3 rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-4"
           >
             <input
               type="text"
@@ -184,13 +184,13 @@ export function PartnerDashboardPage() {
               value={svcName}
               onChange={(e) => setSvcName(e.target.value)}
               placeholder="Service name (e.g., On-site Tyre Puncture)"
-              className="w-full rounded-xl border border-brand-border bg-white px-3 py-2 text-sm"
+              className="w-full rounded-[4px] border border-[#D5DCE6] bg-white px-3 py-2 text-sm"
             />
             <div className="grid gap-2 sm:grid-cols-2">
               <select
                 value={catId || categoriesQuery.data?.[0]?.id || ''}
                 onChange={(e) => setCatId(e.target.value)}
-                className="rounded-xl border border-brand-border bg-white px-3 py-2 text-xs"
+                className="rounded-[4px] border border-[#D5DCE6] bg-white px-3 py-2 text-xs"
               >
                 {categoriesQuery.data?.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -201,7 +201,7 @@ export function PartnerDashboardPage() {
               <select
                 value={problemType}
                 onChange={(e) => setProblemType(e.target.value)}
-                className="rounded-xl border border-brand-border bg-white px-3 py-2 text-xs"
+                className="rounded-[4px] border border-[#D5DCE6] bg-white px-3 py-2 text-xs"
               >
                 <option value="">General Service</option>
                 <option value="tyre_puncture">Tyre Puncture</option>
@@ -224,11 +224,11 @@ export function PartnerDashboardPage() {
             {profile.services.map((s) => (
               <div
                 key={s.id}
-                className="flex items-center justify-between rounded-xl border border-slate-100 p-3 text-sm"
+                className="flex items-center justify-between rounded-[4px] border border-[#E3E6EC] p-3 text-sm"
               >
                 <div>
-                  <p className="font-semibold">{s.service_name}</p>
-                  <p className="text-xs text-brand-muted">
+                  <p className="font-semibold text-[#010101]">{s.service_name}</p>
+                  <p className="text-xs text-[#5C626E]">
                     {s.supports_on_site_service ? 'On-site supported' : 'Workshop / Agency'}
                   </p>
                 </div>
@@ -239,7 +239,7 @@ export function PartnerDashboardPage() {
                       .delete(`/partner/services/${s.id}`)
                       .then(() => queryClient.invalidateQueries({ queryKey: ['partner-profile'] }))
                   }
-                  className="text-red-500 hover:text-red-700"
+                  className="text-[#E42527] hover:text-[#B91C1C]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -249,14 +249,14 @@ export function PartnerDashboardPage() {
         </div>
 
         {/* Manage Vehicles */}
-        <div className="rounded-2xl border border-brand-border bg-white p-6 space-y-4">
-          <h2 className="font-heading text-lg font-bold text-brand-navy">Rental / Cab Fleet</h2>
+        <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-6 space-y-4 shadow-sm">
+          <h2 className="font-heading text-lg font-bold text-[#010101]">Rental / Cab Fleet</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               addVehicleMutation.mutate();
             }}
-            className="space-y-3 rounded-xl bg-slate-50 p-4"
+            className="space-y-3 rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-4"
           >
             <input
               type="text"
@@ -264,13 +264,13 @@ export function PartnerDashboardPage() {
               value={vehName}
               onChange={(e) => setVehName(e.target.value)}
               placeholder="Vehicle name (e.g., Toyota Innova Crysta)"
-              className="w-full rounded-xl border border-brand-border bg-white px-3 py-2 text-sm"
+              className="w-full rounded-[4px] border border-[#D5DCE6] bg-white px-3 py-2 text-sm"
             />
             <div className="grid grid-cols-3 gap-2">
               <select
                 value={vehType}
                 onChange={(e) => setVehType(e.target.value)}
-                className="rounded-xl border border-brand-border bg-white px-2 py-2 text-xs"
+                className="rounded-[4px] border border-[#D5DCE6] bg-white px-2 py-2 text-xs"
               >
                 <option value="hatchback">Hatchback</option>
                 <option value="sedan">Sedan</option>
@@ -285,7 +285,7 @@ export function PartnerDashboardPage() {
                 value={seats}
                 onChange={(e) => setSeats(Number(e.target.value))}
                 placeholder="Seats"
-                className="rounded-xl border border-brand-border bg-white px-2 py-2 text-xs"
+                className="rounded-[4px] border border-[#D5DCE6] bg-white px-2 py-2 text-xs"
               />
               <input
                 type="number"
@@ -293,7 +293,7 @@ export function PartnerDashboardPage() {
                 value={dailyPrice}
                 onChange={(e) => setDailyPrice(Number(e.target.value))}
                 placeholder="₹/day"
-                className="rounded-xl border border-brand-border bg-white px-2 py-2 text-xs"
+                className="rounded-[4px] border border-[#D5DCE6] bg-white px-2 py-2 text-xs"
               />
             </div>
             <Button type="submit" size="sm">
@@ -305,11 +305,11 @@ export function PartnerDashboardPage() {
             {vehiclesQuery.data?.map((v) => (
               <div
                 key={v.id}
-                className="flex items-center justify-between rounded-xl border border-slate-100 p-3 text-sm"
+                className="flex items-center justify-between rounded-[4px] border border-[#E3E6EC] p-3 text-sm"
               >
                 <div>
-                  <p className="font-semibold">{v.vehicle_name}</p>
-                  <p className="text-xs text-brand-muted">
+                  <p className="font-semibold text-[#010101]">{v.vehicle_name}</p>
+                  <p className="text-xs text-[#5C626E]">
                     {v.seating_capacity} Seats · ₹{v.indicative_daily_price || '—'}/day
                   </p>
                 </div>
@@ -324,7 +324,7 @@ export function PartnerDashboardPage() {
                         }),
                       )
                   }
-                  className="text-red-500 hover:text-red-700"
+                  className="text-[#E42527] hover:text-[#B91C1C]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

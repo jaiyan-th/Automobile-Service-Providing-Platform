@@ -29,13 +29,16 @@ export function CabServicesPage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#089949]">
+            Local & Outstation Rides
+          </p>
+          <h1 className="mt-1 font-heading text-2xl font-bold text-[#010101] sm:text-3xl">
             Cab Services
           </h1>
-          <p className="text-sm text-brand-muted">
+          <p className="mt-1 text-sm text-[#5C626E]">
             Connect directly with verified local and outstation cab providers. Discuss pickup,
             destination, and fare directly via Call or WhatsApp.
           </p>
@@ -56,7 +59,7 @@ export function CabServicesPage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-brand-border bg-white p-8 text-center text-sm text-brand-muted">
+        <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 text-center text-sm text-[#5C626E]">
           No cab providers found nearby.
         </div>
       )}

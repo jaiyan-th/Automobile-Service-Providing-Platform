@@ -35,7 +35,9 @@ export function RoadsidePage() {
   const [searchParams] = useSearchParams();
   const { latitude, longitude } = useLocationStore();
 
-  const [selectedProblem, setSelectedProblem] = useState(searchParams.get('problem') || 'tyre_puncture');
+  const [selectedProblem, setSelectedProblem] = useState(
+    searchParams.get('problem') || 'tyre_puncture',
+  );
   const [onSiteOnly, setOnSiteOnly] = useState(true);
 
   const selectedLabel = PROBLEMS.find((p) => p.id === selectedProblem)?.label || 'Roadside Issue';
@@ -62,35 +64,38 @@ export function RoadsidePage() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
+    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 space-y-6">
       {/* Safety Banner */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-[6px] border border-[#FAC5C5] bg-[#FDECEC] p-4 text-[#7F1D1D] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand-emergency" />
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#E42527]" />
           <p className="text-xs font-medium leading-relaxed sm:text-sm">
             {t('roadside.safetyBanner')}
           </p>
         </div>
         <a
           href="tel:112"
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand-emergency px-4 py-2 text-xs font-bold text-white"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[4px] bg-[#E42527] px-4 py-2 text-xs font-bold text-white hover:bg-[#C81E20]"
         >
           <PhoneCall className="h-4 w-4" />
           Call 112
         </a>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
-          <h1 className="font-heading text-2xl font-extrabold text-brand-navy sm:text-3xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#E42527]">
+            Breakdown Assistance
+          </p>
+          <h1 className="mt-1 font-heading text-2xl font-bold text-[#010101] sm:text-3xl">
             {t('roadside.title')}
           </h1>
-          <p className="mt-1 text-sm text-brand-muted">{t('roadside.subtitle')}</p>
+          <p className="mt-1 text-sm text-[#5C626E]">{t('roadside.subtitle')}</p>
         </div>
         <LocationPicker />
       </div>
 
-      {/* Large Touch-Target Problem Cards */}
+      {/* Zoho-style Crisp Problem Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {PROBLEMS.map((prob) => {
           const Icon = prob.icon;
@@ -100,10 +105,10 @@ export function RoadsidePage() {
               key={prob.label}
               type="button"
               onClick={() => setSelectedProblem(prob.id)}
-              className={`flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition ${
+              className={`flex flex-col items-center justify-center gap-2 rounded-[6px] border p-4 text-center transition ${
                 active
-                  ? 'border-brand-blue bg-blue-50 text-brand-blue ring-2 ring-brand-blue/20'
-                  : 'border-brand-border bg-white text-brand-text hover:bg-slate-50'
+                  ? 'border-[#056CB8] bg-[#E0EDFD]/70 text-[#056CB8] shadow-sm'
+                  : 'border-[#E3E6EC] bg-white text-[#333333] hover:border-[#056CB8]/50 hover:bg-[#F3F5F9]'
               }`}
             >
               <Icon className="h-6 w-6" />
@@ -113,17 +118,17 @@ export function RoadsidePage() {
         })}
       </div>
 
-      <div className="flex items-center justify-between rounded-xl border border-brand-border bg-white px-4 py-3 text-sm">
-        <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-brand-navy">
+      <div className="flex items-center justify-between rounded-[6px] border border-[#E3E6EC] bg-white px-4 py-3 text-sm">
+        <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-[#010101]">
           <input
             type="checkbox"
             checked={onSiteOnly}
             onChange={(e) => setOnSiteOnly(e.target.checked)}
-            className="h-4 w-4 rounded text-brand-blue"
+            className="h-4 w-4 rounded-[2px] text-[#056CB8]"
           />
           Only show mechanics who travel to my location (On-site repair)
         </label>
-        <span className="text-xs text-brand-muted">
+        <span className="text-xs text-[#5C626E]">
           {data ? `${data.total} providers found` : ''}
         </span>
       </div>
@@ -145,21 +150,23 @@ export function RoadsidePage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-brand-border bg-white p-8 text-center text-sm text-brand-muted">
+        <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 text-center text-sm text-[#5C626E]">
           No on-site mechanics matched this filter. Try unchecking "On-site repair" or expanding your
           search on the Explore page.
         </div>
       )}
 
-      {/* Continue Your Journey Banner */}
-      <div className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-brand-navy p-6 text-white sm:flex-row sm:items-center sm:p-8">
+      {/* Continue Your Journey Zoho Yellow Banner */}
+      <div className="flex flex-col items-start justify-between gap-4 rounded-[6px] bg-[#FED600] p-6 text-[#010101] sm:flex-row sm:items-center sm:p-8">
         <div>
-          <h2 className="font-heading text-xl font-bold">{t('roadside.continueJourneyTitle')}</h2>
-          <p className="mt-1 text-sm text-slate-300">{t('roadside.continueJourneyDesc')}</p>
+          <h2 className="font-heading text-xl font-bold text-[#010101]">
+            {t('roadside.continueJourneyTitle')}
+          </h2>
+          <p className="mt-1 text-sm text-[#1F1F1F]">{t('roadside.continueJourneyDesc')}</p>
         </div>
         <Link to="/continue-journey">
-          <Button variant="teal" size="lg">
-            <Car className="h-5 w-5" />
+          <Button variant="primary" size="lg" className="uppercase tracking-wider text-xs font-bold">
+            <Car className="h-4 w-4" />
             {t('roadside.continueJourneyCta')}
           </Button>
         </Link>

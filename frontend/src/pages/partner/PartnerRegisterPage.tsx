@@ -65,65 +65,67 @@ export function PartnerRegisterPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <div className="rounded-3xl border border-brand-border bg-white p-8 shadow-sm space-y-6">
+      <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 shadow-zoho-card space-y-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand-teal">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">
             Step {step} of 4 · Partner Onboarding
           </p>
-          <h1 className="mt-1 font-heading text-2xl font-bold text-brand-navy">
+          <h1 className="mt-1 font-heading text-2xl font-bold text-[#010101]">
             Register Your Business on RoadConnect
           </h1>
           <div className="mt-3 flex gap-1.5">
             {[1, 2, 3, 4].map((s) => (
               <div
                 key={s}
-                className={`h-1.5 flex-1 rounded-full ${s <= step ? 'bg-brand-blue' : 'bg-slate-200'}`}
+                className={`h-1.5 flex-1 rounded-[2px] ${s <= step ? 'bg-[#F0483E]' : 'bg-[#E3E6EC]'}`}
               />
             ))}
           </div>
         </div>
 
         {error && (
-          <div className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</div>
+          <div className="rounded-[4px] border border-[#FAC5C5] bg-[#FDECEC] p-3 text-xs font-medium text-[#E42527]">
+            {error}
+          </div>
         )}
 
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold">Business Information</h2>
+            <h2 className="font-heading text-lg font-bold text-[#010101]">Business Information</h2>
             <input
               type="text"
               placeholder="Business Name (e.g., Kovai Auto Care)"
               value={form.business_name}
               onChange={(e) => setForm({ ...form, business_name: e.target.value })}
-              className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+              className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
             />
             <textarea
               rows={3}
               placeholder="Describe your rental fleet, cab coverage, or roadside repair expertise..."
               value={form.business_description}
               onChange={(e) => setForm({ ...form, business_description: e.target.value })}
-              className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+              className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
             />
           </div>
         )}
 
         {step === 2 && (
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold">Contact & Location</h2>
+            <h2 className="font-heading text-lg font-bold text-[#010101]">Contact & Location</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <input
                 type="tel"
                 placeholder="Primary Phone (+91...)"
                 value={form.contact_number}
                 onChange={(e) => setForm({ ...form, contact_number: e.target.value })}
-                className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+                className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
               />
               <input
                 type="tel"
                 placeholder="WhatsApp Number (optional)"
                 value={form.whatsapp_number}
                 onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })}
-                className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+                className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
               />
             </div>
             <input
@@ -131,7 +133,7 @@ export function PartnerRegisterPage() {
               placeholder="Full Business Address"
               value={form.business_address}
               onChange={(e) => setForm({ ...form, business_address: e.target.value })}
-              className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+              className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
             />
             <div className="grid gap-4 sm:grid-cols-3">
               <input
@@ -139,21 +141,21 @@ export function PartnerRegisterPage() {
                 placeholder="City"
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+                className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
               />
               <input
                 type="text"
                 placeholder="State"
                 value={form.state}
                 onChange={(e) => setForm({ ...form, state: e.target.value })}
-                className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+                className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
               />
               <input
                 type="text"
                 placeholder="Postal Code"
                 value={form.postal_code}
                 onChange={(e) => setForm({ ...form, postal_code: e.target.value })}
-                className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+                className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
@@ -161,7 +163,9 @@ export function PartnerRegisterPage() {
 
         {step === 3 && (
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold">GPS Coordinates & Coverage Radius</h2>
+            <h2 className="font-heading text-lg font-bold text-[#010101]">
+              GPS Coordinates & Coverage Radius
+            </h2>
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-semibold">Latitude</label>
@@ -170,7 +174,7 @@ export function PartnerRegisterPage() {
                   step="0.0001"
                   value={form.latitude}
                   onChange={(e) => setForm({ ...form, latitude: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-brand-border px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -180,7 +184,7 @@ export function PartnerRegisterPage() {
                   step="0.0001"
                   value={form.longitude}
                   onChange={(e) => setForm({ ...form, longitude: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-brand-border px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -191,7 +195,7 @@ export function PartnerRegisterPage() {
                   max={200}
                   value={form.service_radius_km}
                   onChange={(e) => setForm({ ...form, service_radius_km: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-brand-border px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -200,8 +204,8 @@ export function PartnerRegisterPage() {
 
         {step === 4 && (
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold">Verification Document</h2>
-            <p className="text-xs text-brand-muted">
+            <h2 className="font-heading text-lg font-bold text-[#010101]">Verification Document</h2>
+            <p className="text-xs text-[#5C626E]">
               New listings remain pending until an administrator reviews your business details and
               verification document.
             </p>
@@ -209,17 +213,17 @@ export function PartnerRegisterPage() {
               type="text"
               value={form.document_type}
               onChange={(e) => setForm({ ...form, document_type: e.target.value })}
-              className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm"
+              className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3.5 py-2.5 text-sm"
             />
             <input
               type="file"
               onChange={(e) => setDocFile(e.target.files?.[0] || null)}
-              className="block w-full text-sm text-brand-muted"
+              className="block w-full text-sm text-[#5C626E]"
             />
           </div>
         )}
 
-        <div className="flex justify-between pt-4 border-t border-slate-100">
+        <div className="flex justify-between border-t border-[#E3E6EC] pt-4">
           <Button
             type="button"
             variant="outline"

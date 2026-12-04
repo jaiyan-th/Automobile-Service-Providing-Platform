@@ -67,15 +67,17 @@ export function AIAssistantPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
-          <h1 className="flex items-center gap-2 font-heading text-2xl font-bold text-brand-navy">
-            <Sparkles className="h-6 w-6 text-brand-teal" />
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">
+            Intelligent Assistant
+          </p>
+          <h1 className="mt-1 flex items-center gap-2 font-heading text-2xl font-bold text-[#010101]">
+            <Sparkles className="h-6 w-6 text-[#F0483E]" />
             RoadConnect AI
           </h1>
-          <p className="text-sm text-brand-muted">
-            Ask in plain English or Tamil — recommendations are grounded in verified RoadConnect
-            listings.
+          <p className="mt-1 text-sm text-[#5C626E]">
+            Ask in plain English — recommendations are grounded in verified RoadConnect listings.
           </p>
         </div>
 
@@ -97,11 +99,11 @@ export function AIAssistantPage() {
       </div>
 
       {/* Chat Window */}
-      <div className="rounded-3xl border border-brand-border bg-white p-5 shadow-sm space-y-4 min-h-[420px] flex flex-col justify-between">
-        <div className="space-y-4 overflow-y-auto max-h-[540px] pr-1">
+      <div className="flex min-h-[420px] flex-col justify-between space-y-4 rounded-[6px] border border-[#E3E6EC] bg-white p-5 shadow-zoho-card">
+        <div className="max-h-[540px] space-y-4 overflow-y-auto pr-1">
           {turns.length === 0 ? (
-            <div className="py-10 text-center space-y-5">
-              <p className="text-sm font-medium text-brand-muted">
+            <div className="space-y-5 py-10 text-center">
+              <p className="text-sm font-medium text-[#5C626E]">
                 Try one of these questions to get started:
               </p>
               <div className="flex flex-wrap justify-center gap-2">
@@ -110,7 +112,7 @@ export function AIAssistantPage() {
                     key={q}
                     type="button"
                     onClick={() => sendMessage(q)}
-                    className="rounded-full border border-brand-border bg-slate-50 px-4 py-2 text-xs font-medium text-brand-text hover:border-brand-blue hover:bg-blue-50"
+                    className="rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] px-4 py-2 text-xs font-medium text-[#010101] transition hover:border-[#056CB8] hover:bg-[#E0EDFD]/60"
                   >
                     {q}
                   </button>
@@ -124,17 +126,17 @@ export function AIAssistantPage() {
                 className={`flex flex-col ${turn.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-line ${
+                  className={`max-w-[85%] rounded-[6px] px-4 py-3 text-sm whitespace-pre-line ${
                     turn.role === 'user'
-                      ? 'bg-brand-blue text-white'
-                      : 'bg-slate-100 text-brand-text'
+                      ? 'bg-[#056CB8] text-white'
+                      : 'border border-[#E3E6EC] bg-[#F3F5F9] text-[#010101]'
                   }`}
                 >
                   {turn.content}
                 </div>
 
                 {turn.disclaimer && (
-                  <p className="mt-1 text-[11px] text-brand-muted">{turn.disclaimer}</p>
+                  <p className="mt-1 text-[11px] text-[#5C626E]">{turn.disclaimer}</p>
                 )}
 
                 {turn.providers && turn.providers.length > 0 && (
@@ -149,13 +151,15 @@ export function AIAssistantPage() {
           )}
 
           {loading && (
-            <div className="text-xs font-medium text-brand-muted animate-pulse">
+            <div className="animate-pulse text-xs font-medium text-[#5C626E]">
               RoadConnect AI is searching nearby verified providers...
             </div>
           )}
 
           {error && (
-            <div className="rounded-xl bg-red-50 p-3 text-xs text-red-700">{error}</div>
+            <div className="rounded-[4px] border border-[#FAC5C5] bg-[#FDECEC] p-3 text-xs text-[#E42527]">
+              {error}
+            </div>
           )}
         </div>
 
@@ -164,14 +168,14 @@ export function AIAssistantPage() {
             e.preventDefault();
             sendMessage(input);
           }}
-          className="flex gap-2 border-t border-slate-100 pt-4"
+          className="flex gap-2 border-t border-[#E3E6EC] pt-4"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Describe your travel need or vehicle problem..."
-            className="flex-1 rounded-xl border border-brand-border bg-slate-50 px-4 py-2.5 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+            className="flex-1 rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-4 py-2.5 text-sm text-[#010101] focus:border-[#056CB8] focus:bg-white focus:outline-none"
           />
           <Button type="submit" disabled={loading || !input.trim()}>
             <Send className="h-4 w-4" />
