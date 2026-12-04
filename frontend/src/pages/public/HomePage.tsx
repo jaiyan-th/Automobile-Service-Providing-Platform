@@ -29,42 +29,42 @@ const APP_SERVICES = [
     desc: 'Self-drive & chauffeur cars',
     icon: Car,
     to: '/rentals',
-    iconStyle: 'bg-[#E0EDFD] text-[#056CB8]',
+    iconStyle: 'bg-[#1F1F1F] text-[#E7FE54]',
   },
   {
     title: 'Cab Services',
     desc: 'Local & outstation cabs',
     icon: Navigation,
     to: '/cabs',
-    iconStyle: 'bg-[#E6F6EC] text-[#089949]',
+    iconStyle: 'bg-[#E7FE54] text-[#171717]',
   },
   {
     title: 'Roadside Mechanics',
     desc: 'On-site breakdown repair',
     icon: Wrench,
     to: '/roadside-assistance',
-    iconStyle: 'bg-[#FDECEC] text-[#E42527]',
+    iconStyle: 'bg-red-50 text-red-600',
   },
   {
     title: 'Tyre Puncture',
     desc: 'Mobile puncture repair',
     icon: CircleDot,
     to: '/roadside-assistance?problem=tyre_puncture',
-    iconStyle: 'bg-[#FFF8CC] text-[#854D0E]',
+    iconStyle: 'bg-[#F6F8EA] text-[#7C8A1B]',
   },
   {
     title: 'Battery Jump',
     desc: 'Jump-start & replacement',
     icon: BatteryCharging,
     to: '/roadside-assistance?problem=battery_failure',
-    iconStyle: 'bg-[#E6F6EC] text-[#089949]',
+    iconStyle: 'bg-[#1F1F1F] text-[#E7FE54]',
   },
   {
     title: 'RoadConnect AI',
     desc: 'Instant smart help',
     icon: Sparkles,
     to: '/ai-assistant',
-    iconStyle: 'bg-[#E0EDFD] text-[#0067FF]',
+    iconStyle: 'bg-[#E7FE54] text-[#171717]',
   },
 ];
 
@@ -112,24 +112,23 @@ export function HomePage() {
   };
 
   return (
-    <div className="space-y-5 bg-[#F8F9FB] px-4 py-4 text-[#333333]">
-      {/* 1. Mobile App Hero + Animated Automobile Assistance */}
-      <FadeInUp className="space-y-4">
-        <div className="space-y-2.5">
-          <h1 className="font-heading text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-[#010101]">
+    <div className="space-y-5 bg-[#F7F8F5] px-4 py-5 text-[#282828]">
+      {/* 1. Mobile App Hero (roadconnect.in style) */}
+      <FadeInUp className="space-y-4 rounded-2xl border border-[#E3E3E3] bg-[#F6F8EA] p-5 shadow-sm">
+        <span className="eyebrow inline-block rounded-full bg-[#E7FE54] px-3 py-1 text-[#171717]">
+          India's Travel & Roadside App
+        </span>
+
+        <div className="space-y-2">
+          <h1 className="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#171717]">
             {t('hero.headline')}
           </h1>
-          <div className="h-[3px] w-10 bg-[#E42527]" />
-          <p className="text-[14px] leading-relaxed text-[#5C626E]">{t('hero.subheadline')}</p>
+          <p className="text-[14px] leading-relaxed text-[#636363]">{t('hero.subheadline')}</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 pt-1">
           <Link to={gatedLink('/explore')} state={gatedState('/explore')}>
-            <Button
-              size="md"
-              variant="primary"
-              className="w-full text-[12px] font-bold uppercase tracking-wide"
-            >
+            <Button size="md" variant="primary" className="w-full text-[12px]">
               {user ? 'Explore Nearby' : 'Sign Up'}
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
@@ -141,9 +140,9 @@ export function HomePage() {
             <Button
               size="md"
               variant="outline"
-              className="w-full border-[#FAC5C5] bg-[#FDECEC] text-[12px] font-bold text-[#E42527] hover:border-[#E42527]"
+              className="w-full border-[#B9B9B9] bg-white text-[12px] text-[#171717]"
             >
-              <ShieldAlert className="h-3.5 w-3.5" />
+              <ShieldAlert className="h-3.5 w-3.5 text-red-600" />
               Roadside Help
             </Button>
           </Link>
@@ -153,23 +152,21 @@ export function HomePage() {
       {/* 2. Mobile Search & Location Card */}
       <form
         onSubmit={handleHeroSearch}
-        className="space-y-3 rounded-[6px] border border-[#E3E6EC] bg-white p-3.5 shadow-sm"
+        className="space-y-3 rounded-2xl border border-[#E3E3E3] bg-white p-4 shadow-sm"
       >
-        <div className="flex items-center justify-between border-b border-[#F0F2F5] pb-2.5">
-          <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#5C626E]">
-            Your Location
-          </span>
+        <div className="flex items-center justify-between border-b border-[#E3E3E3] pb-2">
+          <span className="eyebrow text-[#757575]">Your Location</span>
         </div>
         <LocationPicker />
 
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#5C626E]" />
+          <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#757575]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search mechanics, Innova, puncture..."
-            className="w-full rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] py-2.5 pl-9 pr-3 text-xs text-[#010101] focus:border-[#056CB8] focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-[#E3E3E3] bg-[#F7F8F5] py-2.5 pl-9 pr-3 text-xs text-[#171717] focus:border-[#1F1F1F] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -178,7 +175,7 @@ export function HomePage() {
             aria-label="Service category"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="flex-1 rounded-[4px] border border-[#D5DCE6] bg-[#F8F9FB] px-3 py-2 text-xs text-[#010101] focus:border-[#056CB8] focus:outline-none"
+            className="flex-1 rounded-xl border border-[#E3E3E3] bg-[#F7F8F5] px-3 py-2 text-xs text-[#171717] focus:border-[#1F1F1F] focus:outline-none"
           >
             <option value="">All Categories</option>
             <option value="car-rentals">Car Rentals</option>
@@ -186,7 +183,7 @@ export function HomePage() {
             <option value="roadside-assistance">Roadside Assistance</option>
             <option value="repair-shops">Repair Shops</option>
           </select>
-          <Button type="submit" variant="primary" size="sm" className="px-4 uppercase tracking-wide">
+          <Button type="submit" variant="primary" size="sm" className="px-4">
             Search
           </Button>
         </div>
@@ -195,17 +192,17 @@ export function HomePage() {
       {/* 3. Mobile 2-Column App Services Grid */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-heading text-[16px] font-bold text-[#010101]">Services</h2>
+          <h2 className="font-heading text-[17px] font-bold text-[#171717]">Services</h2>
           <Link
             to={gatedLink('/explore')}
             state={gatedState('/explore')}
-            className="text-xs font-bold text-[#056CB8]"
+            className="font-poppins text-xs font-semibold text-[#7C8A1B] hover:underline"
           >
             {user ? 'View All →' : 'Sign Up to Explore →'}
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-3">
           {APP_SERVICES.map((item) => {
             const Icon = item.icon;
             return (
@@ -213,14 +210,14 @@ export function HomePage() {
                 key={item.title}
                 to={gatedLink(item.to)}
                 state={gatedState(item.to)}
-                className="flex flex-col justify-between rounded-[6px] border border-[#E3E6EC] bg-white p-3.5 shadow-sm transition active:scale-[0.99] hover:border-[#056CB8]"
+                className="flex flex-col justify-between rounded-2xl border border-[#E3E3E3] bg-white p-3.5 shadow-sm transition active:scale-[0.98] hover:border-[#1F1F1F]"
               >
-                <div className={`inline-flex w-fit rounded-[4px] p-2 ${item.iconStyle}`}>
+                <div className={`inline-flex w-fit rounded-xl p-2.5 ${item.iconStyle}`}>
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="mt-3">
-                  <p className="font-heading text-[13px] font-bold text-[#010101]">{item.title}</p>
-                  <p className="mt-0.5 text-[11px] text-[#5C626E]">{item.desc}</p>
+                  <p className="font-heading text-[14px] font-bold text-[#171717]">{item.title}</p>
+                  <p className="mt-0.5 text-[11px] text-[#636363]">{item.desc}</p>
                 </div>
               </Link>
             );
@@ -228,31 +225,31 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Zoho Yellow RoadConnect One Mobile Banner */}
-      <section className="space-y-4 rounded-[6px] bg-[#FED600] p-4 text-[#010101]">
+      {/* 4. Volt Accent Continue Your Journey Card */}
+      <section className="space-y-4 rounded-2xl border border-[#7C8A1B]/25 bg-[#E7FE54] p-4 text-[#171717]">
         <div>
-          <span className="inline-block rounded-[3px] bg-black/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <span className="eyebrow inline-block rounded-full bg-[#1F1F1F] px-2.5 py-0.5 text-[#E7FE54]">
             All-in-One Suite
           </span>
-          <h2 className="mt-2 font-heading text-xl font-bold text-[#010101]">
+          <h2 className="mt-2 font-heading text-xl font-extrabold text-[#171717]">
             Continue Your Journey
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#1F1F1F]">
+          <p className="mt-1 text-xs leading-relaxed text-[#282828]">
             Switch instantly from breakdown repairs to nearby backup rental cars or cabs.
           </p>
         </div>
 
-        <div className="rounded-[6px] bg-white p-3.5 shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#E3E6EC] pb-2.5">
-            <span className="text-[11px] font-bold text-[#010101]">
+        <div className="rounded-xl border border-[#E3E3E3] bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between border-b border-[#E3E3E3] pb-2.5">
+            <span className="text-[11px] font-bold text-[#171717]">
               Madurai → Mettupalayam → Ooty
             </span>
-            <div className="inline-flex rounded-[3px] bg-[#F3F5F9] p-0.5 text-[10px] font-bold">
+            <div className="inline-flex rounded-lg bg-[#F7F8F5] p-0.5 text-[10px] font-bold">
               <button
                 type="button"
                 onClick={() => setHeroMode('breakdown')}
-                className={`rounded-[2px] px-2 py-0.5 ${
-                  heroMode === 'breakdown' ? 'bg-[#E42527] text-white' : 'text-[#5C626E]'
+                className={`rounded-md px-2 py-0.5 ${
+                  heroMode === 'breakdown' ? 'bg-red-600 text-white' : 'text-[#636363]'
                 }`}
               >
                 Breakdown
@@ -260,8 +257,8 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => setHeroMode('travel')}
-                className={`rounded-[2px] px-2 py-0.5 ${
-                  heroMode === 'travel' ? 'bg-[#056CB8] text-white' : 'text-[#5C626E]'
+                className={`rounded-md px-2 py-0.5 ${
+                  heroMode === 'travel' ? 'bg-[#1F1F1F] text-[#E7FE54]' : 'text-[#636363]'
                 }`}
               >
                 Rentals
@@ -273,7 +270,7 @@ export function HomePage() {
             <motion.path
               d="M 20 56 Q 110 12 185 36 T 340 20"
               fill="none"
-              stroke={heroMode === 'breakdown' ? '#E42527' : '#056CB8'}
+              stroke={heroMode === 'breakdown' ? '#DC2626' : '#1F1F1F'}
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray="8 6"
@@ -281,19 +278,19 @@ export function HomePage() {
               animate={{ strokeDashoffset: 0, opacity: 1 }}
               transition={{ duration: 1.1, ease: 'easeInOut' }}
             />
-            <circle cx="20" cy="56" r="5" fill="#056CB8" />
+            <circle cx="20" cy="56" r="5" fill="#1F1F1F" />
             <circle
               cx="185"
               cy="36"
               r="6"
-              fill={heroMode === 'breakdown' ? '#E42527' : '#FED600'}
-              stroke="#010101"
+              fill={heroMode === 'breakdown' ? '#DC2626' : '#E7FE54'}
+              stroke="#171717"
               strokeWidth="1.5"
             />
-            <circle cx="340" cy="20" r="5" fill="#089949" />
+            <circle cx="340" cy="20" r="5" fill="#7C8A1B" />
           </svg>
 
-          <p className="text-[11px] text-[#5C626E]">
+          <p className="text-[11px] text-[#636363]">
             {heroMode === 'breakdown'
               ? 'On-site mobile mechanics available or switch to backup cabs instantly.'
               : 'Compare verified 5 & 7-seater rentals and contact directly via Call/WhatsApp.'}
@@ -305,30 +302,30 @@ export function HomePage() {
           state={gatedState('/continue-journey')}
           className="block"
         >
-          <Button variant="primary" size="md" className="w-full text-xs font-bold uppercase">
+          <Button variant="primary" size="md" className="w-full text-xs">
             <Compass className="h-4 w-4" />
             {user ? 'Open Continue Your Journey' : 'Sign Up to Explore'}
           </Button>
         </Link>
       </section>
 
-      {/* 5. Zoho Corporate Blue Trust & Partner Section */}
-      <section className="space-y-4 rounded-[6px] bg-[#056CB8] p-4 text-white">
-        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
-          <ShieldCheck className="h-4 w-4 text-[#FED600]" />
+      {/* 5. Dark Obsidian Trust & Partner Section (#09090B) */}
+      <section className="space-y-4 rounded-2xl border border-[#18181B] bg-[#09090B] p-5 text-white">
+        <div className="eyebrow flex items-center gap-2 text-[#E7FE54]">
+          <ShieldCheck className="h-4 w-4" />
           Verified & Privacy-First
         </div>
         <h2 className="font-heading text-lg font-bold text-white">
           Built for Real Travel Situations
         </h2>
-        <ul className="space-y-2 text-xs text-white/90">
+        <ul className="space-y-2 text-xs text-[#A5A5A5]">
           {[
             'On-site mechanic filtering by vehicle problem',
             'Administrator-verified provider profiles',
             'Direct Call & WhatsApp with zero commission',
           ].map((pt) => (
             <li key={pt} className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FED600]" />
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E7FE54]" />
               <span>{pt}</span>
             </li>
           ))}
@@ -343,28 +340,28 @@ export function HomePage() {
 
       {/* 6. Compact Mobile FAQ Accordion */}
       <section className="space-y-2.5 pb-2">
-        <h2 className="font-heading text-[16px] font-bold text-[#010101]">Quick Answers</h2>
+        <h2 className="font-heading text-[16px] font-bold text-[#171717]">Quick Answers</h2>
         {FAQS.map((faq, idx) => {
           const isOpen = openFaq === idx;
           return (
             <div
               key={faq.q}
-              className="overflow-hidden rounded-[6px] border border-[#E3E6EC] bg-white"
+              className="overflow-hidden rounded-2xl border border-[#E3E3E3] bg-white"
             >
               <button
                 type="button"
                 onClick={() => setOpenFaq(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between px-4 py-3 text-left font-heading text-xs font-semibold text-[#010101]"
+                className="flex w-full items-center justify-between px-4 py-3 text-left font-heading text-xs font-semibold text-[#171717]"
               >
                 <span>{faq.q}</span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#5C626E] transition-transform ${
-                    isOpen ? 'rotate-180 text-[#F0483E]' : ''
+                  className={`h-4 w-4 shrink-0 text-[#636363] transition-transform ${
+                    isOpen ? 'rotate-180 text-[#171717]' : ''
                   }`}
                 />
               </button>
               {isOpen && (
-                <div className="border-t border-[#E3E6EC] px-4 py-3 text-xs leading-relaxed text-[#5C626E]">
+                <div className="border-t border-[#E3E3E3] px-4 py-3 text-xs leading-relaxed text-[#636363]">
                   {faq.a}
                 </div>
               )}

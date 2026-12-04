@@ -18,19 +18,17 @@ export function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E3E6EC] bg-white p-6 shadow-sm sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E3E3E3] bg-[#F6F8EA] p-5 shadow-sm">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">
-            Customer Dashboard
-          </p>
-          <h1 className="mt-1 font-heading text-2xl font-bold text-[#010101] sm:text-3xl">
+          <p className="eyebrow text-[#7C8A1B]">Customer Dashboard</p>
+          <h1 className="mt-1 font-heading text-2xl font-extrabold text-[#171717]">
             Welcome, {user?.full_name}
           </h1>
-          <p className="mt-1 text-sm text-[#5C626E]">
+          <p className="mt-1 text-xs text-[#636363]">
             Quickly find rentals, cabs, or on-site roadside assistance around your location.
           </p>
         </div>
-        <div className="rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-3 text-[#333333]">
+        <div className="w-full rounded-xl border border-[#E3E3E3] bg-white p-3 text-[#282828]">
           <LocationPicker />
         </div>
       </div>

@@ -126,10 +126,10 @@ export function AIAssistantPage() {
                 className={`flex flex-col ${turn.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-[6px] px-4 py-3 text-sm whitespace-pre-line ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-line ${
                     turn.role === 'user'
-                      ? 'bg-[#056CB8] text-white'
-                      : 'border border-[#E3E6EC] bg-[#F3F5F9] text-[#010101]'
+                      ? 'bg-[#1F1F1F] text-[#E7FE54]'
+                      : 'border border-[#E3E3E3] bg-[#F6F8EA] text-[#171717]'
                   }`}
                 >
                   {turn.content}

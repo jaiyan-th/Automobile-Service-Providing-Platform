@@ -66,15 +66,13 @@ export function ExplorePage() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E3E3] pb-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">
-            Service Directory
-          </p>
-          <h1 className="mt-1 font-heading text-2xl font-bold text-[#010101] sm:text-3xl">
+          <p className="eyebrow text-[#7C8A1B]">Service Directory</p>
+          <h1 className="mt-1 font-heading text-2xl font-extrabold text-[#171717]">
             Explore Services
           </h1>
-          <p className="mt-1 text-sm text-[#5C626E]">
+          <p className="mt-1 text-xs text-[#636363]">
             Discover verified car rentals, cab services, and mechanics near your route.
           </p>
         </div>
