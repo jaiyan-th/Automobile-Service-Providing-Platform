@@ -8,19 +8,19 @@ interface BadgeProps {
 }
 
 const variantClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
-  default: 'bg-[#F3F5F9] text-[#333333] border-[#E3E6EC]',
-  success: 'bg-[#E6F6EC] text-[#089949] border-[#B7E4C7]',
-  warning: 'bg-[#FFF8CC] text-[#854D0E] border-[#FDE047]',
-  danger: 'bg-[#FDECEC] text-[#E42527] border-[#FAC5C5]',
-  info: 'bg-[#E0EDFD] text-[#056CB8] border-[#BFDBFE]',
-  teal: 'bg-[#E6F6EC] text-[#089949] border-[#B7E4C7]',
+  default: 'bg-[#F7F8F5] text-[#282828] border-[#E3E3E3]',
+  success: 'bg-[#F6F8EA] text-[#4E5A0C] border-[#D9E29D]',
+  warning: 'bg-[#E7FE54]/50 text-[#171717] border-[#7C8A1B]/30',
+  danger: 'bg-red-50 text-red-700 border-red-200',
+  info: 'bg-[#1F1F1F] text-[#E7FE54] border-[#1F1F1F]',
+  teal: 'bg-[#F6F8EA] text-[#7C8A1B] border-[#D9E29D]',
 };
 
 export function Badge({ variant = 'default', children, className }: BadgeProps) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 text-[11px] font-semibold',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold',
         variantClasses[variant],
         className,
       )}

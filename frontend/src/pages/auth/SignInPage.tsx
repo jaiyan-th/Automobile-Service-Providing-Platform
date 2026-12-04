@@ -56,26 +56,11 @@ export function SignInPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-5xl items-center px-4 py-12 sm:px-6">
-      <div className="grid w-full grid-cols-1 overflow-hidden rounded-[6px] border border-[#E3E6EC] bg-white shadow-zoho-float">
-        <div className="hidden">
+    <div className="mx-auto flex min-h-[calc(100vh-140px)] items-center px-4 py-8">
+      <div className="w-full overflow-hidden rounded-2xl border border-[#E3E3E3] bg-white p-6 shadow-rc-card">
+        <div className="mb-4">
           <BrandLogo />
-          <div className="space-y-4">
-            <div className="h-[3px] w-10 bg-[#E42527]" />
-            <h2 className="font-heading text-3xl font-bold leading-snug text-[#010101]">
-              Sign in to explore RoadConnect services.
-            </h2>
-            <p className="text-sm leading-relaxed text-[#5C626E]">
-              Sign in to search verified car rentals, cab services, on-site mechanics, and
-              RoadConnect AI.
-            </p>
-          </div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#5C626E]">
-            Car Rentals · Cab Services · Roadside Support
-          </p>
         </div>
-
-        <div className="p-8 sm:p-10">
           <h1 className="font-heading text-2xl font-bold text-[#010101]">Sign In</h1>
           <p className="mt-1 text-sm text-[#5C626E]">
             {redirectTarget
@@ -150,17 +135,16 @@ export function SignInPage() {
             </Button>
           </form>
 
-          <div className="mt-6 rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-4 text-center">
-            <p className="text-xs text-[#5C626E]">New to RoadConnect?</p>
+          <div className="mt-6 rounded-xl border border-[#E3E3E3] bg-[#F6F8EA] p-4 text-center">
+            <p className="text-xs text-[#636363]">New to RoadConnect?</p>
             <Link
               to="/signup"
               state={{ from: fromState }}
-              className="mt-1 inline-block text-sm font-bold text-[#F0483E] hover:underline"
+              className="mt-1 inline-block font-poppins text-sm font-bold text-[#171717] underline"
             >
               Sign Up to Explore →
             </Link>
           </div>
-        </div>
       </div>
     </div>
   );

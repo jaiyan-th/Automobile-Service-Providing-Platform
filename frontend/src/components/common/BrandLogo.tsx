@@ -8,7 +8,7 @@ export function BrandLogo({
   compact?: boolean;
 }) {
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-2 select-none">
       <svg
         width="30"
         height="30"
@@ -21,27 +21,27 @@ export function BrandLogo({
         <rect
           width="32"
           height="32"
-          rx="6"
-          fill={theme === 'dark' ? '#1E2433' : '#056CB8'}
+          rx="9"
+          fill={theme === 'dark' ? '#E7FE54' : '#1F1F1F'}
         />
         <path
-          d="M8 23C10.5 16.5 14 14 17.5 14C20.5 14 22.5 11.5 24 8.5"
-          stroke="#FFFFFF"
-          strokeWidth="2.5"
+          d="M8.5 22.5C11 16 14 14 17.5 14C20.5 14 22.2 11.5 23.5 9"
+          stroke={theme === 'dark' ? '#171717' : '#E7FE54'}
+          strokeWidth="2.6"
           strokeLinecap="round"
         />
-        <circle cx="8" cy="23" r="2.5" fill="#FED600" />
-        <circle cx="24" cy="8.5" r="2.5" fill="#F0483E" />
+        <circle cx="8.5" cy="22.5" r="2.4" fill={theme === 'dark' ? '#171717' : '#FFFFFF'} />
+        <circle cx="23.5" cy="9" r="2.4" fill={theme === 'dark' ? '#171717' : '#E7FE54'} />
       </svg>
 
       {!compact && (
         <span
           className={clsx(
-            'font-heading text-[19px] font-bold tracking-tight',
-            theme === 'dark' ? 'text-white' : 'text-[#010101]',
+            'font-heading text-[19px] font-extrabold tracking-tight',
+            theme === 'dark' ? 'text-white' : 'text-[#171717]',
           )}
         >
-          Road<span className={theme === 'dark' ? 'text-[#60A5FA]' : 'text-[#056CB8]'}>Connect</span>
+          Road<span className={theme === 'dark' ? 'text-[#E7FE54]' : 'text-[#7C8A1B]'}>Connect</span>
         </span>
       )}
     </span>

@@ -156,16 +156,16 @@ export function RoadsidePage() {
         </div>
       )}
 
-      {/* Continue Your Journey Zoho Yellow Banner */}
-      <div className="flex flex-col items-start justify-between gap-4 rounded-[6px] bg-[#FED600] p-6 text-[#010101] sm:flex-row sm:items-center sm:p-8">
+      {/* Continue Your Journey Volt Banner */}
+      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#7C8A1B]/30 bg-[#E7FE54] p-5 text-[#171717]">
         <div>
-          <h2 className="font-heading text-xl font-bold text-[#010101]">
+          <h2 className="font-heading text-xl font-extrabold text-[#171717]">
             {t('roadside.continueJourneyTitle')}
           </h2>
-          <p className="mt-1 text-sm text-[#1F1F1F]">{t('roadside.continueJourneyDesc')}</p>
+          <p className="mt-1 text-xs text-[#282828]">{t('roadside.continueJourneyDesc')}</p>
         </div>
-        <Link to="/continue-journey">
-          <Button variant="primary" size="lg" className="uppercase tracking-wider text-xs font-bold">
+        <Link to="/continue-journey" className="w-full">
+          <Button variant="primary" size="md" className="w-full text-xs">
             <Car className="h-4 w-4" />
             {t('roadside.continueJourneyCta')}
           </Button>

@@ -4,7 +4,7 @@
   "description": "Verified car rentals, cab services, and on-site roadside assistance.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8F9FB",
-  "theme_color": "#056CB8",
+  "background_color": "#F7F8F5",
+  "theme_color": "#09090B",
   "orientation": "portrait"
 }
