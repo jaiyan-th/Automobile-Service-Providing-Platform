@@ -22,6 +22,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/animations/MotionPrimitives';
+import { AutomobileAssistanceIllustration } from '@/components/animations/AutomobileAssistanceIllustration';
 import { LocationPicker } from '@/components/common/LocationPicker';
 import { Button } from '@/components/ui/Button';
 import { useAuthStore } from '@/store/authStore';
@@ -176,16 +177,16 @@ export function HomePage() {
       <section className="relative border-b border-[#E3E6EC] bg-[#F8F9FB]">
         <div className="bg-zoho-dots pointer-events-none absolute inset-0 opacity-40" />
 
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
-          <FadeInUp className="space-y-6 lg:col-span-7">
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
+          <FadeInUp className="space-y-6 lg:col-span-6">
             <div className="space-y-4">
-              <h1 className="font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#010101] sm:text-[52px]">
+              <h1 className="font-heading text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#010101] sm:text-[50px]">
                 {t('hero.headline')}
               </h1>
               <div className="h-[3px] w-14 bg-[#E42527]" />
             </div>
 
-            <p className="max-w-xl text-[17px] leading-[1.6] text-[#333333] sm:text-[19px]">
+            <p className="max-w-xl text-[17px] leading-[1.6] text-[#333333] sm:text-[18px]">
               {t('hero.subheadline')}
             </p>
 
@@ -203,74 +204,46 @@ export function HomePage() {
                 </Button>
               </Link>
             </div>
-
-            {/* Minimalist Zoho Logolinism Route Illustration */}
-            <div className="hidden pt-6 sm:block">
-              <svg viewBox="0 0 520 56" className="w-full max-w-lg text-[#010101]/15" fill="none">
-                <path
-                  d="M8 42 C 90 10, 165 50, 250 24 S 410 14, 508 36"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeDasharray="5 5"
-                />
-                <circle cx="8" cy="42" r="4.5" fill="#056CB8" />
-                <circle cx="170" cy="32" r="4.5" fill="#FED600" stroke="#010101" strokeWidth="1.5" />
-                <circle cx="345" cy="20" r="4.5" fill="#E42527" />
-                <circle cx="508" cy="36" r="4.5" fill="#089949" />
-              </svg>
-            </div>
           </FadeInUp>
 
-          {/* Right Column: Zoho-style Floating "FEATURED SERVICES" Box */}
-          <FadeInUp delay={0.1} className="lg:col-span-5">
-            <div className="overflow-hidden rounded-[6px] border border-[#E3E6EC] bg-white shadow-zoho-float">
-              <div className="flex items-center justify-between border-b border-[#E3E6EC] bg-[#F8F9FB] px-5 py-3.5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#5C626E]">
-                  Featured Services
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#089949]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#089949]" />
-                  Verified Network
-                </span>
-              </div>
-
-              <div className="divide-y divide-[#F0F2F5]">
-                {FEATURED_APPS.map((app) => {
-                  const Icon = app.icon;
-                  return (
-                    <Link
-                      key={app.title}
-                      to={gatedLink(app.to)}
-                      state={gatedState(app.to)}
-                      className="group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-[#F3F5F9]"
-                    >
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] shadow-sm ${app.iconBg}`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="font-heading text-[15px] font-bold text-[#010101] group-hover:text-[#056CB8]">
-                          {app.title}
-                        </p>
-                        <p className="truncate text-[12px] text-[#5C626E]">{app.desc}</p>
-                      </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-transform group-hover:translate-x-0.5 group-hover:text-[#056CB8]" />
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <Link
-                to={gatedLink('/explore')}
-                state={gatedState('/explore')}
-                className="flex items-center justify-between border-t border-[#E3E6EC] bg-white px-5 py-3.5 text-[12px] font-bold uppercase tracking-wider text-[#056CB8] transition-colors hover:bg-[#E0EDFD]/60"
-              >
-                <span>{user ? 'Explore All Services' : 'Sign Up to Explore All Services'}</span>
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-            </div>
+          {/* Right Column: Animated Automobile Assistance Illustration */}
+          <FadeInUp delay={0.1} className="lg:col-span-6">
+            <AutomobileAssistanceIllustration />
           </FadeInUp>
+        </div>
+      </section>
+
+      {/* Featured Services Strip */}
+      <section className="border-b border-[#E3E6EC] bg-white">
+        <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {FEATURED_APPS.map((app) => {
+              const Icon = app.icon;
+              return (
+                <Link
+                  key={app.title}
+                  to={gatedLink(app.to)}
+                  state={gatedState(app.to)}
+                  className="group flex items-center gap-3 rounded-[4px] border border-[#E3E6EC] bg-[#F8F9FB] p-3 transition-colors hover:border-[#056CB8] hover:bg-white"
+                >
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] shadow-sm ${app.iconBg}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-heading text-[13px] font-bold text-[#010101] group-hover:text-[#056CB8]">
+                      {app.title}
+                    </p>
+                    <p className="truncate text-[11px] text-[#5C626E]">
+                      {user ? 'Open' : 'Sign up to explore'}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#9CA3AF] group-hover:text-[#056CB8]" />
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
