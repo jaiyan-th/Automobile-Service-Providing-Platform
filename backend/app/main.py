@@ -18,13 +18,13 @@ from app.middleware.security_headers import SecurityAndRateLimitMiddleware
 
 
 def _resolve_frontend_dist() -> Path | None:
-    candidates = [
-        Path(__file__).resolve().parents[2] / "frontend_dist",
-        Path(__file__).resolve().parents[3] / "frontend" / "dist",
-    ]
+    resolved = Path(__file__).resolve()
+    candidates = [resolved.parents[1] / "frontend_dist"]
+    if len(resolved.parents) > 3:
+        candidates.append(resolved.parents[3] / "frontend" / "dist")
     for candidate in candidates:
         if candidate.is_dir() and (candidate / "index.html").is_file():
-            return candidate.resolve()
+            return candidate
     return None
 
 
