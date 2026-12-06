@@ -5,20 +5,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #282828;
-    background-color: #F7F8F5;
+    color: #0F172A;
+    background-color: #FFFFFF;
   }
 
   body {
     font-family: 'Urbanist', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: #ECEEE6;
-    color: #282828;
+    background-color: #F8F9FB;
+    color: #0F172A;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Urbanist', 'Segoe UI', system-ui, sans-serif;
-    color: #171717;
+    color: #010101;
     letter-spacing: -0.02em;
   }
 }

@@ -22,7 +22,10 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[480px] -translate-x-1/2 items-center justify-around border-t border-[#18181B] bg-[#09090B]/95 py-2 backdrop-blur-md">
+    <nav
+      aria-label="Mobile navigation"
+      className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-[#E3E6EC] bg-white/95 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.06)] backdrop-blur-md md:hidden"
+    >
       {items.map((item) => {
         const Icon = item.icon;
         return (
@@ -31,14 +34,14 @@ export function MobileBottomNav() {
             to={item.to}
             end={item.to === '/'}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 font-poppins text-[10px] font-medium transition-colors ${
+              `flex flex-col items-center gap-0.5 rounded-[8px] px-3 py-1 font-poppins text-[10px] font-medium transition-colors ${
                 isActive
                   ? item.urgent
-                    ? 'bg-red-500/20 text-red-400'
-                    : 'bg-[#E7FE54] text-[#171717] font-semibold'
+                    ? 'bg-[#FDECEC] text-[#E42527] font-semibold'
+                    : 'bg-[#EBF5FF] text-[#056CB8] font-semibold'
                   : item.urgent
-                    ? 'text-red-400 hover:text-red-300'
-                    : 'text-[#A5A5A5] hover:text-white'
+                    ? 'text-[#E42527] hover:bg-[#FDECEC]/60'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
               }`
             }
           >

@@ -85,12 +85,12 @@ export function SignUpPage() {
   };
 
   return (
-    <div className="px-4 py-8">
-      <div className="rounded-2xl border border-[#E3E3E3] bg-white p-6 shadow-rc-card">
-        <span className="eyebrow inline-block rounded-full bg-[#E7FE54] px-2.5 py-0.5 text-[#171717]">
+    <div className="mx-auto max-w-lg px-4 py-10">
+      <div className="rounded-[10px] border border-[#E3E6EC] bg-white p-6 shadow-sm sm:p-8">
+        <span className="eyebrow inline-block rounded-full border border-[#BFDBFE] bg-[#EBF5FF] px-3 py-0.5 text-[#056CB8]">
           Create Account
         </span>
-        <h1 className="mt-3 font-heading text-2xl font-extrabold text-[#171717]">
+        <h1 className="mt-3 font-heading text-2xl font-extrabold text-[#010101]">
           Sign Up to Explore RoadConnect
         </h1>
         <p className="mt-1 text-sm text-[#5C626E]">
@@ -232,12 +232,12 @@ export function SignUpPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-[#636363]">
+        <p className="mt-6 text-center text-sm text-[#5C626E]">
           Already have an account?{' '}
           <Link
             to="/signin"
             state={{ from: fromState }}
-            className="font-semibold text-[#171717] underline"
+            className="font-semibold text-[#056CB8] hover:underline"
           >
             Sign In
           </Link>

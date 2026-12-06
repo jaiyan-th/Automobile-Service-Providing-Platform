@@ -32,7 +32,7 @@ export function CarRentalPage() {
   });
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-6">
+    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-8 sm:px-6 lg:px-12">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">
@@ -49,7 +49,7 @@ export function CarRentalPage() {
         <LocationPicker />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 rounded-[6px] border border-[#E3E6EC] bg-white p-4 shadow-sm">
+      <div className="grid grid-cols-1 gap-3 rounded-[6px] border border-[#E3E6EC] bg-white p-4 shadow-sm md:grid-cols-3">
         <select
           aria-label="Vehicle type"
           value={vehicleType}
@@ -91,7 +91,7 @@ export function CarRentalPage() {
       {isLoading ? (
         <p className="text-sm text-[#5C626E]">Loading vehicles...</p>
       ) : vehicles && vehicles.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {vehicles.map((v) => (
             <div
               key={v.id}

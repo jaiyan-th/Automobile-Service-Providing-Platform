@@ -49,7 +49,7 @@ export function ContinueJourneyPage() {
   });
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-8">
+    <div className="mx-auto w-full max-w-[1440px] space-y-8 px-4 py-8 sm:px-6 lg:px-12">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
           {fromProviderId && (
@@ -98,13 +98,13 @@ export function ContinueJourneyPage() {
           Nearby Cab Services
         </h2>
         {cabsQuery.isLoading ? (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
               <ProviderCardSkeleton key={n} />
             ))}
           </div>
         ) : cabsQuery.data && cabsQuery.data.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {cabsQuery.data.map((p) => (
               <ProviderCard key={p.id} provider={p} />
             ))}
@@ -123,7 +123,7 @@ export function ContinueJourneyPage() {
         {rentalsQuery.isLoading ? (
           <p className="text-sm text-[#5C626E]">Loading replacement vehicles...</p>
         ) : rentalsQuery.data && rentalsQuery.data.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {rentalsQuery.data.map((v) => (
               <div
                 key={v.id}

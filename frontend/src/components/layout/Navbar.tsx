@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { apiClient } from '@/services/apiClient';
 import { useAuthStore } from '@/store/authStore';
@@ -42,14 +42,23 @@ export function Navbar() {
         ? '/partner/dashboard'
         : '/dashboard';
 
+  const desktopLinks = [
+    { to: '/explore', label: 'Explore' },
+    { to: '/rentals', label: 'Car Rentals' },
+    { to: '/cabs', label: 'Cab Services' },
+    { to: '/roadside-assistance', label: 'Roadside Help', urgent: true },
+    { to: '/continue-journey', label: 'Continue Trip' },
+    { to: '/ai-assistant', label: 'AI Help' },
+  ];
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E3E3E3] bg-[#F7F8F5]/95 backdrop-blur-md">
-      <div className="flex h-14 items-center justify-between px-4">
-        <div className="flex items-center gap-2.5">
+    <header className="sticky top-0 z-40 w-full border-b border-[#E3E6EC] bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 md:h-16 lg:px-12">
+        <div className="flex items-center gap-3 md:gap-8">
           <button
             type="button"
             onClick={() => setDrawerOpen((v) => !v)}
-            className="rounded-xl border border-[#E3E3E3] bg-white p-1.5 text-[#171717] transition hover:bg-[#F6F8EA]"
+            className="rounded-[6px] border border-[#E3E6EC] bg-[#F8F9FB] p-1.5 text-[#0F172A] transition hover:border-[#056CB8] md:hidden"
             aria-label="Open App Menu"
           >
             {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -57,74 +66,114 @@ export function Navbar() {
           <Link to="/" onClick={() => setDrawerOpen(false)}>
             <BrandLogo />
           </Link>
+
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:gap-2 md:flex">
+            {desktopLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `rounded-[6px] px-3 py-2 font-poppins text-[13px] font-medium transition-colors ${
+                    isActive
+                      ? link.urgent
+                        ? 'bg-[#FDECEC] text-[#E42527] font-semibold'
+                        : 'bg-[#EBF5FF] text-[#056CB8] font-semibold'
+                      : link.urgent
+                        ? 'text-[#E42527] hover:bg-[#FDECEC]/60'
+                        : 'text-[#334155] hover:bg-[#F8F9FB] hover:text-[#056CB8]'
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Link
             to={user ? '/explore' : '/signup'}
-            className="hidden max-w-[130px] items-center gap-1 truncate rounded-xl border border-[#E3E3E3] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#282828] xs:inline-flex"
+            className="hidden max-w-[180px] items-center gap-1.5 truncate rounded-[6px] border border-[#E3E6EC] bg-[#F8F9FB] px-3 py-1.5 text-xs font-medium text-[#334155] transition hover:border-[#056CB8] sm:inline-flex"
             title={locationLabel}
           >
-            <MapPin className="h-3 w-3 shrink-0 text-[#7C8A1B]" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#056CB8]" />
             <span className="truncate">{locationLabel.split(',')[0]}</span>
           </Link>
 
           {user ? (
-            <Link
-              to={dashboardPath}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1F1F1F] px-3 py-1.5 font-poppins text-xs font-medium text-[#E7FE54] transition hover:bg-black"
-            >
-              <User className="h-3.5 w-3.5" />
-              <span className="max-w-[72px] truncate">{user.full_name.split(' ')[0]}</span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                to={dashboardPath}
+                className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#056CB8] px-3.5 py-2 font-poppins text-xs font-semibold text-white transition hover:bg-[#045694]"
+              >
+                <User className="h-3.5 w-3.5" />
+                <span className="max-w-[96px] truncate">{user.full_name.split(' ')[0]}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="hidden items-center gap-1 rounded-[6px] border border-[#E3E6EC] bg-white px-2.5 py-2 font-poppins text-xs font-medium text-[#475569] transition hover:border-[#FAC5C5] hover:text-[#E42527] md:inline-flex"
+                title="Sign Out"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </button>
+            </div>
           ) : (
-            <Link
-              to="/signin"
-              className="rounded-xl bg-[#1F1F1F] px-3.5 py-1.5 font-poppins text-[11px] font-semibold text-[#E7FE54] transition hover:bg-black"
-            >
-              Sign In
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                to="/signin"
+                className="rounded-[6px] px-3 py-2 font-poppins text-xs font-semibold text-[#0F172A] transition hover:text-[#056CB8] md:text-[13px]"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                className="rounded-[6px] bg-[#056CB8] px-3.5 py-2 font-poppins text-xs font-semibold text-white shadow-sm transition hover:bg-[#045694] md:px-4 md:text-[13px]"
+              >
+                Get Started
+              </Link>
+            </div>
           )}
         </div>
       </div>
 
       {/* Mobile App Slide-down Drawer */}
       {drawerOpen && (
-        <div className="border-t border-[#E3E3E3] bg-white px-4 py-4 shadow-rc-card">
-          <div className="mb-3 flex items-center gap-1.5 rounded-xl border border-[#E3E3E3] bg-[#F6F8EA] px-3 py-2 text-xs text-[#636363]">
-            <MapPin className="h-3.5 w-3.5 text-[#7C8A1B]" />
-            <span className="truncate font-semibold text-[#171717]">{locationLabel}</span>
+        <div className="border-t border-[#E3E6EC] bg-white px-4 py-4 shadow-lg md:hidden">
+          <div className="mb-3 flex items-center gap-1.5 rounded-[6px] border border-[#E3E6EC] bg-[#F8F9FB] px-3 py-2 text-xs text-[#475569]">
+            <MapPin className="h-3.5 w-3.5 text-[#056CB8]" />
+            <span className="truncate font-semibold text-[#0F172A]">{locationLabel}</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
             <Link
               to="/explore"
               onClick={() => setDrawerOpen(false)}
-              className="flex items-center gap-2 rounded-xl border border-[#E3E3E3] bg-[#F7F8F5] p-2.5 text-[#171717] hover:bg-[#F6F8EA]"
+              className="flex items-center gap-2 rounded-[6px] border border-[#E3E6EC] bg-[#F8F9FB] p-2.5 text-[#0F172A] hover:border-[#056CB8]"
             >
-              <Compass className="h-4 w-4 text-[#7C8A1B]" />
+              <Compass className="h-4 w-4 text-[#056CB8]" />
               Explore
             </Link>
             <Link
               to="/rentals"
               onClick={() => setDrawerOpen(false)}
-              className="flex items-center gap-2 rounded-xl border border-[#E3E3E3] bg-[#F7F8F5] p-2.5 text-[#171717] hover:bg-[#F6F8EA]"
+              className="flex items-center gap-2 rounded-[6px] border border-[#E3E6EC] bg-[#F8F9FB] p-2.5 text-[#0F172A] hover:border-[#056CB8]"
             >
-              <Car className="h-4 w-4 text-[#1F1F1F]" />
+              <Car className="h-4 w-4 text-[#056CB8]" />
               Car Rentals
             </Link>
             <Link
               to="/cabs"
               onClick={() => setDrawerOpen(false)}
-              className="flex items-center gap-2 rounded-xl border border-[#E3E3E3] bg-[#F7F8F5] p-2.5 text-[#171717] hover:bg-[#F6F8EA]"
+              className="flex items-center gap-2 rounded-[6px] border border-[#E3E6EC] bg-[#F8F9FB] p-2.5 text-[#0F172A] hover:border-[#056CB8]"
             >
-              <Navigation className="h-4 w-4 text-[#7C8A1B]" />
+              <Navigation className="h-4 w-4 text-[#089949]" />
               Cab Services
             </Link>
             <Link
               to="/roadside-assistance"
               onClick={() => setDrawerOpen(false)}
-              className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-2.5 text-red-700"
+              className="flex items-center gap-2 rounded-[6px] border border-[#FAC5C5] bg-[#FDECEC] p-2.5 text-[#E42527]"
             >
               <ShieldAlert className="h-4 w-4" />
               Roadside Help
@@ -132,35 +181,35 @@ export function Navbar() {
             <Link
               to="/continue-journey"
               onClick={() => setDrawerOpen(false)}
-              className="flex items-center gap-2 rounded-xl border border-[#E3E3E3] bg-[#F7F8F5] p-2.5 text-[#171717]"
+              className="flex items-center gap-2 rounded-[6px] border border-[#E3E6EC] bg-[#F8F9FB] p-2.5 text-[#0F172A]"
             >
-              <Wrench className="h-4 w-4 text-[#1F1F1F]" />
+              <Wrench className="h-4 w-4 text-[#056CB8]" />
               Continue Trip
             </Link>
             <Link
               to="/ai-assistant"
               onClick={() => setDrawerOpen(false)}
-              className="flex items-center gap-2 rounded-xl border border-[#E3E3E3] bg-[#F6F8EA] p-2.5 text-[#171717]"
+              className="flex items-center gap-2 rounded-[6px] border border-[#BFDBFE] bg-[#EBF5FF] p-2.5 text-[#056CB8]"
             >
-              <Sparkles className="h-4 w-4 text-[#7C8A1B]" />
+              <Sparkles className="h-4 w-4" />
               RoadConnect AI
             </Link>
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-[#E3E3E3] pt-3">
+          <div className="mt-3 flex items-center justify-between border-t border-[#E3E6EC] pt-3">
             {user ? (
               <>
                 <Link
                   to={dashboardPath}
                   onClick={() => setDrawerOpen(false)}
-                  className="text-xs font-bold text-[#171717] underline"
+                  className="text-xs font-bold text-[#056CB8] underline"
                 >
                   Open Dashboard
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-red-600"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#E42527]"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   Sign Out
@@ -171,16 +220,16 @@ export function Navbar() {
                 <Link
                   to="/signin"
                   onClick={() => setDrawerOpen(false)}
-                  className="text-xs font-semibold text-[#282828]"
+                  className="text-xs font-semibold text-[#0F172A]"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/signup"
                   onClick={() => setDrawerOpen(false)}
-                  className="rounded-xl bg-[#E7FE54] px-3.5 py-1.5 font-poppins text-xs font-semibold text-[#171717] border border-[#7C8A1B]/30"
+                  className="rounded-[6px] bg-[#056CB8] px-3.5 py-1.5 font-poppins text-xs font-semibold text-white"
                 >
-                  Sign Up to Explore
+                  Get Started
                 </Link>
               </>
             )}
