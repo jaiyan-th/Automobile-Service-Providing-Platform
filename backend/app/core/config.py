@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"
 
-    DATABASE_URL: str = "sqlite+aiosqlite:///./roadconnect_dev.db"
+    DATABASE_URL: str = "postgresql+asyncpg://user:password@ep-example.region.aws.neon.tech/roadconnect?ssl=require"
     DATABASE_MIGRATION_URL: str = ""
 
     JWT_SECRET_KEY: str = DEFAULT_INSECURE_SECRET
