@@ -7,7 +7,7 @@ from sqlalchemy.types import TypeDecorator
 
 
 class GeographyPoint(TypeDecorator):
-    """PostGIS Geography(POINT, 4326) on PostgreSQL, WKT string fallback on SQLite."""
+    """PostGIS Geography(POINT, 4326) column type on PostgreSQL."""
 
     impl = String(64)
     cache_ok = True
