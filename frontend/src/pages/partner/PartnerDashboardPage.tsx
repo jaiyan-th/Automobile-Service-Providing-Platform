@@ -104,7 +104,7 @@ export function PartnerDashboardPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-8 px-4 py-8 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-8 px-4 py-8 sm:px-8 lg:px-14 lg:py-12 xl:px-20">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E3E6EC] bg-white p-6 shadow-sm">
         <div>
           <div className="flex items-center gap-2.5">

@@ -64,7 +64,7 @@ export function RoadsidePage() {
   });
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-8 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-8 px-4 py-8 sm:px-8 lg:px-14 lg:py-12 xl:px-20">
       {/* Safety Banner */}
       <div className="flex flex-col gap-3 rounded-[6px] border border-[#FAC5C5] bg-[#FDECEC] p-4 text-[#7F1D1D] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">

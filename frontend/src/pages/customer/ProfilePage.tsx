@@ -42,7 +42,7 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-8 px-4 py-8 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-8 px-4 py-8 sm:px-8 lg:px-14 lg:py-12 xl:px-20">
       <h1 className="font-heading text-2xl font-bold text-[#010101]">My Profile</h1>
 
       <form

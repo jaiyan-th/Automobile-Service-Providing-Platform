@@ -32,7 +32,7 @@ export function CarRentalPage() {
   });
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-8 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-8 px-4 py-8 sm:px-8 lg:px-14 lg:py-12 xl:px-20">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-5">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#056CB8]">

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 
 export function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-12 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-6 px-4 py-12 sm:px-8 lg:px-14 lg:py-16 xl:px-20">
       <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-8 shadow-sm space-y-4">
         <div className="h-[3px] w-12 bg-[#056CB8]" />
         <h1 className="font-heading text-3xl font-bold text-[#010101]">About RoadConnect</h1>
@@ -25,7 +25,7 @@ export function AboutPage() {
 
 export function ContactPage() {
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-12 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-6 px-4 py-12 sm:px-8 lg:px-14 lg:py-16 xl:px-20">
       <h1 className="font-heading text-3xl font-bold text-[#010101]">Contact Us</h1>
       <p className="text-[#5C626E]">
         Need help with provider verification, listing updates, or platform feedback? Reach our
@@ -46,7 +46,7 @@ export function ContactPage() {
 
 export function FAQPage() {
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-12 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-6 px-4 py-12 sm:px-8 lg:px-14 lg:py-16 xl:px-20">
       <h1 className="font-heading text-3xl font-bold text-[#010101]">
         Frequently Asked Questions
       </h1>
@@ -75,7 +75,7 @@ export function FAQPage() {
 
 export function PrivacyPage() {
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-12 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-4 px-4 py-12 sm:px-8 lg:px-14 lg:py-16 xl:px-20">
       <div className="rounded-[4px] border border-[#FDE047] bg-[#FFF8CC] p-3 text-xs text-[#854D0E]">
         Draft Legal Notice: Review with legal counsel before public production launch.
       </div>
@@ -93,7 +93,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-12 sm:px-6 lg:px-12">
+    <div className="mx-auto w-full space-y-4 px-4 py-12 sm:px-8 lg:px-14 lg:py-16 xl:px-20">
       <div className="rounded-[4px] border border-[#FDE047] bg-[#FFF8CC] p-3 text-xs text-[#854D0E]">
         Draft Legal Notice: Review with legal counsel before public production launch.
       </div>
