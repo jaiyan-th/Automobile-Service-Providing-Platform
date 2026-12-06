@@ -60,12 +60,12 @@ register_exception_handlers(app)
 app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
 
-@app.get("/health", tags=["Health"])
+@app.api_route("/health", methods=["GET", "HEAD"], tags=["Health"])
 async def health_check() -> dict[str, str]:
     return {"status": "ok", "app": settings.APP_NAME, "backend": "Python FastAPI"}
 
 
-@app.get("/ready", tags=["Health"])
+@app.api_route("/ready", methods=["GET", "HEAD"], tags=["Health"])
 async def readiness_check() -> dict[str, str]:
     async with engine.connect() as conn:
         await conn.execute(text("SELECT 1"))
@@ -79,7 +79,7 @@ if FRONTEND_DIST is not None:
     if assets_dir.is_dir():
         app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
 
-    @app.get("/{full_path:path}", include_in_schema=False)
+    @app.api_route("/{full_path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def serve_spa(full_path: str) -> FileResponse:
         if full_path.startswith("api/"):
             raise HTTPException(status_code=404, detail="Not found")
