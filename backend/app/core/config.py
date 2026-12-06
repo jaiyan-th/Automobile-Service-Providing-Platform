@@ -2,7 +2,7 @@ import json
 from functools import lru_cache
 from typing import Any
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_INSECURE_SECRET = "dev-insecure-secret-change-in-production-32chars"
@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str = "postgresql+asyncpg://user:password@ep-example.region.aws.neon.tech/roadconnect?ssl=require"
+    DBURL: str = ""
     DATABASE_MIGRATION_URL: str = ""
 
     JWT_SECRET_KEY: str = DEFAULT_INSECURE_SECRET
@@ -55,6 +56,16 @@ class Settings(BaseSettings):
                 return json.loads(v)
             return [origin.strip() for origin in v.split(",") if origin.strip()]
         return v
+
+    @model_validator(mode="after")
+    def resolve_database_url_aliases(self) -> "Settings":
+        candidate = (self.DBURL or "").strip()
+        if candidate and "ep-example.region.aws.neon.tech" in self.DATABASE_URL:
+            if candidate.startswith("psql "):
+                candidate = candidate[5:].strip()
+            candidate = candidate.strip("'\"")
+            self.DATABASE_URL = candidate
+        return self
 
     @property
     def async_database_url(self) -> str:
