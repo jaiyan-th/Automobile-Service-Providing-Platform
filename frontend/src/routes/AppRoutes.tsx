@@ -44,8 +44,15 @@ export function AppRoutes() {
     >
       <Routes>
         <Route element={<MainLayout />}>
-          {/* Public */}
+          {/* Public & Discovery */}
           <Route path="/" element={<HomePage />} />
+          <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/rentals" element={<CarRentalPage />} />
+          <Route path="/cabs" element={<CabServicesPage />} />
+          <Route path="/roadside-assistance" element={<RoadsidePage />} />
+          <Route path="/continue-journey" element={<ContinueJourneyPage />} />
+          <Route path="/providers/:providerId" element={<ProviderDetailsPage />} />
+          <Route path="/ai-assistant" element={<AIAssistantPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/faq" element={<FAQPage />} />
@@ -59,18 +66,11 @@ export function AppRoutes() {
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/verify-email" element={<VerifyEmailPage />} />
 
-          {/* Mandatory Sign-In for All Features */}
+          {/* Authenticated User, Partner & Admin Routes */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/explore" element={<ExplorePage />} />
-            <Route path="/rentals" element={<CarRentalPage />} />
-            <Route path="/cabs" element={<CabServicesPage />} />
-            <Route path="/roadside-assistance" element={<RoadsidePage />} />
-            <Route path="/continue-journey" element={<ContinueJourneyPage />} />
-            <Route path="/providers/:providerId" element={<ProviderDetailsPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/saved-providers" element={<DashboardPage />} />
-            <Route path="/ai-assistant" element={<AIAssistantPage />} />
 
             {/* Service Provider Partner Routes */}
             <Route element={<RoleBasedRoute allowedRoles={['provider']} />}>

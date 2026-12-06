@@ -64,7 +64,7 @@ export function RoadsidePage() {
   });
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 space-y-6">
+    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-8 sm:px-6 lg:px-12">
       {/* Safety Banner */}
       <div className="flex flex-col gap-3 rounded-[6px] border border-[#FAC5C5] bg-[#FDECEC] p-4 text-[#7F1D1D] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -96,7 +96,7 @@ export function RoadsidePage() {
       </div>
 
       {/* Zoho-style Crisp Problem Cards */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {PROBLEMS.map((prob) => {
           const Icon = prob.icon;
           const active = selectedProblem === prob.id;
@@ -134,13 +134,13 @@ export function RoadsidePage() {
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4].map((n) => (
             <ProviderCardSkeleton key={n} />
           ))}
         </div>
       ) : data && data.items.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {data.items.map((provider) => (
             <ProviderCard
               key={provider.id}
@@ -156,16 +156,16 @@ export function RoadsidePage() {
         </div>
       )}
 
-      {/* Continue Your Journey Volt Banner */}
-      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#7C8A1B]/30 bg-[#E7FE54] p-5 text-[#171717]">
+      {/* Continue Your Journey Zoho Banner */}
+      <div className="flex flex-col items-start justify-between gap-4 rounded-[8px] border border-[#BFDBFE] bg-[#EBF5FF] p-5 text-[#0F172A] md:flex-row md:items-center md:p-6">
         <div>
-          <h2 className="font-heading text-xl font-extrabold text-[#171717]">
+          <h2 className="font-heading text-xl font-extrabold text-[#010101]">
             {t('roadside.continueJourneyTitle')}
           </h2>
-          <p className="mt-1 text-xs text-[#282828]">{t('roadside.continueJourneyDesc')}</p>
+          <p className="mt-1 text-xs text-[#475569] md:text-sm">{t('roadside.continueJourneyDesc')}</p>
         </div>
-        <Link to="/continue-journey" className="w-full">
-          <Button variant="primary" size="md" className="w-full text-xs">
+        <Link to="/continue-journey" className="w-full md:w-auto md:shrink-0">
+          <Button variant="primary" size="md" className="w-full text-xs md:w-auto md:text-sm">
             <Car className="h-4 w-4" />
             {t('roadside.continueJourneyCta')}
           </Button>

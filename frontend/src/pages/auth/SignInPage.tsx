@@ -56,8 +56,8 @@ export function SignInPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-140px)] items-center px-4 py-8">
-      <div className="w-full overflow-hidden rounded-2xl border border-[#E3E3E3] bg-white p-6 shadow-rc-card">
+    <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-10">
+      <div className="w-full overflow-hidden rounded-[10px] border border-[#E3E6EC] bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-4">
           <BrandLogo />
         </div>
@@ -135,12 +135,12 @@ export function SignInPage() {
             </Button>
           </form>
 
-          <div className="mt-6 rounded-xl border border-[#E3E3E3] bg-[#F6F8EA] p-4 text-center">
-            <p className="text-xs text-[#636363]">New to RoadConnect?</p>
+          <div className="mt-6 rounded-[8px] border border-[#E3E6EC] bg-[#F8F9FB] p-4 text-center">
+            <p className="text-xs text-[#5C626E]">New to RoadConnect?</p>
             <Link
               to="/signup"
               state={{ from: fromState }}
-              className="mt-1 inline-block font-poppins text-sm font-bold text-[#171717] underline"
+              className="mt-1 inline-block font-poppins text-sm font-bold text-[#056CB8] hover:underline"
             >
               Sign Up to Explore →
             </Link>

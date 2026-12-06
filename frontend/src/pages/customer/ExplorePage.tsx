@@ -65,14 +65,14 @@ export function ExplorePage() {
   });
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E3E3] pb-4">
+    <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-8 sm:px-6 lg:px-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3E6EC] pb-4">
         <div>
-          <p className="eyebrow text-[#7C8A1B]">Service Directory</p>
-          <h1 className="mt-1 font-heading text-2xl font-extrabold text-[#171717]">
+          <p className="eyebrow text-[#056CB8]">Service Directory</p>
+          <h1 className="mt-1 font-heading text-2xl font-extrabold text-[#010101] sm:text-3xl">
             Explore Services
           </h1>
-          <p className="mt-1 text-xs text-[#636363]">
+          <p className="mt-1 text-xs text-[#5C626E] sm:text-sm">
             Discover verified car rentals, cab services, and mechanics near your route.
           </p>
         </div>
@@ -81,8 +81,8 @@ export function ExplorePage() {
 
       {/* Zoho-style Filters Bar */}
       <div className="rounded-[6px] border border-[#E3E6EC] bg-white p-4 shadow-sm space-y-4">
-        <div className="grid grid-cols-1 gap-3">
-          <div className="relative">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#5C626E]" />
             <input
               type="text"
@@ -96,7 +96,7 @@ export function ExplorePage() {
             />
           </div>
 
-          <div>
+          <div className="md:col-span-3">
             <select
               aria-label="Filter by category"
               value={category}
@@ -114,7 +114,7 @@ export function ExplorePage() {
             </select>
           </div>
 
-          <div>
+          <div className="md:col-span-2">
             <select
               aria-label="Search radius"
               value={radiusKm}
@@ -131,7 +131,7 @@ export function ExplorePage() {
             </select>
           </div>
 
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center justify-end gap-2 md:col-span-2">
             <button
               type="button"
               onClick={() => setViewMode('list')}
@@ -208,7 +208,7 @@ export function ExplorePage() {
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <ProviderCardSkeleton key={n} />
           ))}
@@ -236,7 +236,7 @@ export function ExplorePage() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {data.items.map((provider) => (
                 <ProviderCard key={provider.id} provider={provider} />
               ))}

@@ -8,12 +8,12 @@ interface BadgeProps {
 }
 
 const variantClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
-  default: 'bg-[#F7F8F5] text-[#282828] border-[#E3E3E3]',
-  success: 'bg-[#F6F8EA] text-[#4E5A0C] border-[#D9E29D]',
-  warning: 'bg-[#E7FE54]/50 text-[#171717] border-[#7C8A1B]/30',
-  danger: 'bg-red-50 text-red-700 border-red-200',
-  info: 'bg-[#1F1F1F] text-[#E7FE54] border-[#1F1F1F]',
-  teal: 'bg-[#F6F8EA] text-[#7C8A1B] border-[#D9E29D]',
+  default: 'bg-[#F8F9FB] text-[#475569] border-[#E3E6EC]',
+  success: 'bg-[#ECFDF3] text-[#089949] border-[#BBF7D0]',
+  warning: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
+  danger: 'bg-[#FDECEC] text-[#E42527] border-[#FAC5C5]',
+  info: 'bg-[#EBF5FF] text-[#056CB8] border-[#BFDBFE]',
+  teal: 'bg-[#ECFDF3] text-[#089949] border-[#BBF7D0]',
 };
 
 export function Badge({ variant = 'default', children, className }: BadgeProps) {
