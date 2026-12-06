@@ -1,6 +1,8 @@
 export const env = {
   appName: import.meta.env.VITE_APP_NAME || 'RoadConnect',
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1',
+  apiBaseUrl:
+    import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.PROD ? '/api/v1' : 'http://localhost:8000/api/v1'),
   defaultLanguage: import.meta.env.VITE_DEFAULT_LANGUAGE || 'en',
   defaultSearchRadiusKm: Number(import.meta.env.VITE_DEFAULT_SEARCH_RADIUS_KM || 10),
   mapTileUrl:

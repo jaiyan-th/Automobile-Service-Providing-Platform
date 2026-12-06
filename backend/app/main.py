@@ -1,7 +1,10 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 import app.models  # noqa: F401
@@ -12,6 +15,17 @@ from app.core.logging import configure_logging
 from app.db.base import Base
 from app.db.session import engine
 from app.middleware.security_headers import SecurityAndRateLimitMiddleware
+
+
+def _resolve_frontend_dist() -> Path | None:
+    candidates = [
+        Path(__file__).resolve().parents[2] / "frontend_dist",
+        Path(__file__).resolve().parents[3] / "frontend" / "dist",
+    ]
+    for candidate in candidates:
+        if candidate.is_dir() and (candidate / "index.html").is_file():
+            return candidate.resolve()
+    return None
 
 
 @asynccontextmanager
@@ -56,3 +70,23 @@ async def readiness_check() -> dict[str, str]:
     async with engine.connect() as conn:
         await conn.execute(text("SELECT 1"))
     return {"status": "ready"}
+
+
+FRONTEND_DIST = _resolve_frontend_dist()
+
+if FRONTEND_DIST is not None:
+    assets_dir = FRONTEND_DIST / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str) -> FileResponse:
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+
+        if full_path:
+            candidate = (FRONTEND_DIST / full_path).resolve()
+            if candidate.is_relative_to(FRONTEND_DIST) and candidate.is_file():
+                return FileResponse(candidate)
+
+        return FileResponse(FRONTEND_DIST / "index.html")
