@@ -1,7 +1,6 @@
 from typing import Any
 
 from geoalchemy2 import Geography
-from sqlalchemy import String
 from sqlalchemy.engine import Dialect
 from sqlalchemy.types import TypeDecorator
 
@@ -9,13 +8,13 @@ from sqlalchemy.types import TypeDecorator
 class GeographyPoint(TypeDecorator):
     """PostGIS Geography(POINT, 4326) column type on PostgreSQL."""
 
-    impl = String(64)
+    impl = Geography(geometry_type="POINT", srid=4326, spatial_index=False)
     cache_ok = True
 
     def load_dialect_impl(self, dialect: Dialect) -> Any:
-        if dialect.name == "postgresql":
-            return dialect.type_descriptor(Geography(geometry_type="POINT", srid=4326))
-        return dialect.type_descriptor(String(64))
+        return dialect.type_descriptor(
+            Geography(geometry_type="POINT", srid=4326, spatial_index=False)
+        )
 
     def process_bind_param(self, value: Any, dialect: Dialect) -> Any:
         if value is None:
