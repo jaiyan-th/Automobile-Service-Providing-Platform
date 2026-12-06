@@ -4,7 +4,7 @@ import { BrandLogo } from '@/components/common/BrandLogo';
 export function Footer() {
   return (
     <footer className="site-footer w-full border-t border-[#1E293B] bg-[#0B1320] text-[#94A3B8]">
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-12 lg:py-12">
+      <div className="mx-auto w-full px-4 py-12 sm:px-8 lg:px-14 lg:py-16 xl:px-20">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="space-y-3 md:col-span-5">
             <BrandLogo theme="dark" />
